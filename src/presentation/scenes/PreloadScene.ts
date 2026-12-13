@@ -9,6 +9,7 @@ import { toRules } from '../../game/content/schemas/progression';
 import { ProgressService } from '../../game/progression/ProgressService';
 import { pickStorage } from '../storage';
 import { t } from '../i18n';
+import { announceLoad } from '../saveNotices';
 import { installAccessibility } from '../accessibility';
 import { installInput } from '../input/installInput';
 import { BASE_HEIGHT, BASE_WIDTH } from '../projection/boardLayout';
@@ -44,7 +45,10 @@ export class PreloadScene extends Phaser.Scene {
       const progress = new ProgressService(pickStorage(core), toRules(content.get(CONTENT.progression)), core.logger, content.get(CONTENT.achievements));
       core.services.register(PROGRESS_SERVICE, progress);
       // Carga el avance (nunca lanza: sin guardado o con uno corrupto empieza de cero) y entra al menú.
-      void progress.load().then(() => this.scene.start(SCENES.mainMenu));
+      void progress.load().then(() => {
+        announceLoad('progress', progress.loadStatus);
+        this.scene.start(SCENES.mainMenu);
+      });
     } catch (err) {
       this.showFatal(err);
     }

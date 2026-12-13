@@ -53,7 +53,7 @@
       },
       {
         "type": "wave",
-        "budget": 5,
+        "budget": 8,
         "pool": [
           {
             "antId": "obrera",
@@ -66,7 +66,7 @@
             "antId": "alada"
           }
         ],
-        "spacing": 3.4
+        "spacing": 2.55
       },
       {
         "type": "calm",
@@ -74,7 +74,7 @@
       },
       {
         "type": "wave",
-        "budget": 7,
+        "budget": 12,
         "pool": [
           {
             "antId": "obrera",
@@ -90,7 +90,7 @@
             "antId": "excavadora"
           }
         ],
-        "spacing": 3
+        "spacing": 2.25
       },
       {
         "type": "calm",
@@ -98,7 +98,7 @@
       },
       {
         "type": "wave",
-        "budget": 9,
+        "budget": 15,
         "pool": [
           {
             "antId": "obrera",
@@ -117,7 +117,7 @@
             "antId": "ladrona"
           }
         ],
-        "spacing": 2.7
+        "spacing": 2.03
       },
       {
         "type": "calm",
@@ -125,7 +125,7 @@
       },
       {
         "type": "wave",
-        "budget": 11,
+        "budget": 19,
         "pool": [
           {
             "antId": "soldado"
@@ -140,7 +140,7 @@
             "antId": "ladrona"
           }
         ],
-        "spacing": 2.4
+        "spacing": 1.8
       },
       {
         "type": "calm",
@@ -171,7 +171,7 @@
       },
       {
         "type": "wave",
-        "budget": 12,
+        "budget": 20,
         "pool": [
           {
             "antId": "obrera"
@@ -189,7 +189,7 @@
             "antId": "ladrona"
           }
         ],
-        "spacing": 2.2
+        "spacing": 1.65
       },
       {
         "type": "calm",
@@ -197,7 +197,7 @@
       },
       {
         "type": "wave",
-        "budget": 13,
+        "budget": 22,
         "pool": [
           {
             "antId": "soldado"
@@ -212,7 +212,7 @@
             "antId": "acida"
           }
         ],
-        "spacing": 2.1
+        "spacing": 1.58
       },
       {
         "type": "calm",
@@ -236,7 +236,7 @@
           },
           {
             "antId": "soldado",
-            "count": 4
+            "count": 5
           }
         ],
         "crossLanes": 2

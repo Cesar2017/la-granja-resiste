@@ -1,6 +1,7 @@
 import type { GameCore } from '../engine/core/GameCore';
 import { LocalStorageAdapter, MemoryStorageAdapter, type StorageAdapter } from '../engine/save';
 import { isTestMode } from './AppContext';
+import { announceNoStorage } from './saveNotices';
 
 /**
  * Almacén de los datos del jugador. localStorage puede estar bloqueado (modo privado, políticas): se usa memoria y se avisa.
@@ -12,6 +13,7 @@ export function pickStorage(core: GameCore): StorageAdapter {
     return new LocalStorageAdapter(window.localStorage);
   } catch (err) {
     core.logger.warn('localStorage no disponible: los datos no se guardarán', err);
+    announceNoStorage();
     return new MemoryStorageAdapter();
   }
 }

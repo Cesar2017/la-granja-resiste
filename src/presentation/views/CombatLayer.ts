@@ -30,6 +30,8 @@ export class CombatLayer {
   private readonly pool: Phaser.GameObjects.Image[] = [];
   private readonly off: Array<() => void> = [];
   private floating = 0;
+  /** Presupuesto adaptativo de efectos (Fase 12): reduce los textos y bocanadas simultáneos si el juego va justo. */
+  fxBudget: { limit(base: number): number } | null = null;
 
   constructor(
     private readonly scene: Phaser.Scene,
@@ -222,7 +224,7 @@ export class CombatLayer {
   }
 
   private floatText(x: number, y: number, text: string, color: string): void {
-    if (this.floating >= MAX_FLOATING) return;
+    if (this.floating >= (this.fxBudget?.limit(MAX_FLOATING) ?? MAX_FLOATING)) return;
     this.floating += 1;
     const t = this.scene.add
       .text(x, y, text, { fontFamily: 'sans-serif', fontSize: '18px', fontStyle: 'bold', color, stroke: '#2a1a05', strokeThickness: 4 })
@@ -241,7 +243,7 @@ export class CombatLayer {
   }
 
   private puff(at: { x: number; y: number }, color: number): void {
-    if (this.floating >= MAX_FLOATING) return;
+    if (this.floating >= (this.fxBudget?.limit(MAX_FLOATING) ?? MAX_FLOATING)) return;
     this.floating += 1;
     const c = this.scene.add.circle(at.x, at.y + 10, 14, color, 0.8).setDepth(FX_DEPTH - 2);
     this.scene.tweens.add({

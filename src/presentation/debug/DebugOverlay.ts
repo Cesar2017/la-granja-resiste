@@ -42,7 +42,7 @@ export class DebugOverlay {
     for (const l of this.labels) l.setVisible(this.on);
   }
 
-  update(fps: number, pointer: { x: number; y: number }, cell: CellCoord | null): void {
+  update(fps: number, pointer: { x: number; y: number }, cell: CellCoord | null, perf: readonly string[] = []): void {
     if (!this.on) return;
     const w = this.projection.screenToWorld(pointer.x, pointer.y);
     const cellText = cell ? `${cell.row},${cell.col} (${this.grid.terrain(cell).id})` : t('debug.none');
@@ -50,6 +50,7 @@ export class DebugOverlay {
       `${t('debug.fps')}: ${fps.toFixed(0)}`,
       `${t('debug.cell')}: ${cellText}`,
       `${t('debug.world')}: ${w.lane.toFixed(2)}, ${w.x.toFixed(2)}`,
+      ...perf,
     ]);
   }
 

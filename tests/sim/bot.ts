@@ -1,4 +1,6 @@
+import { Rng } from '../../src/engine/core/Rng';
 import { CONTENT, loadContent } from '../../src/game/content/loadContent';
+import { applyDifficulty } from '../../src/game/levels/difficulty';
 import { rawContent } from '../../src/game/content/rawContent';
 import type { LevelDef } from '../../src/game/content/schemas/levels';
 import type { MatchResult } from '../../src/game/rules/GameRules';
@@ -17,7 +19,35 @@ export interface BotOptions {
   readonly reaction?: number;
   readonly maxSeconds?: number;
   readonly levelId?: string;
+  /** Cuánta pericia tiene (por defecto el bot «perfecto» de siempre: sin fallos). */
+  readonly skill?: SkillName;
+  /** Dificultad de `difficulty.json` (por defecto `normal`, sin cambios). */
+  readonly difficulty?: string;
 }
+
+export type SkillName = 'perfecto' | 'medio' | 'torpe';
+
+/** Cómo falla el bot: todo sale de un `Rng` con la semilla de la partida (reproducible). */
+export interface Skill {
+  /** Cada cuántos segundos «mira» la partida. */
+  readonly think: number;
+  /** Probabilidad de recoger cada miga en cada mirada. */
+  readonly crumb: number;
+  /** Probabilidad de construir algo en una mirada. */
+  readonly act: number;
+  /** Probabilidad de construir otra pieza del plan en vez de la prioritaria. */
+  readonly slip: number;
+  /** Retraso (s) en reaccionar a un aviso de avalancha: mínimo y máximo. */
+  readonly reaction: readonly [number, number];
+  /** Probabilidad de no reaccionar al aviso. */
+  readonly missWarning: number;
+}
+
+export const SKILLS: Readonly<Record<SkillName, Skill>> = {
+  perfecto: { think: 0.5, crumb: 1, act: 1, slip: 0, reaction: [2, 2], missWarning: 0 },
+  medio: { think: 1, crumb: 0.75, act: 0.6, slip: 0.15, reaction: [3, 8], missWarning: 0.15 },
+  torpe: { think: 1.5, crumb: 0.5, act: 0.4, slip: 0.3, reaction: [5, 12], missWarning: 0.35 },
+};
 
 export interface BotRun {
   readonly result: MatchResult | null;
@@ -101,10 +131,16 @@ function placeable(session: MatchSession, b: Build): boolean {
 /** Juega un nivel entero sin Phaser con una estrategia fija: recoge migas, construye y reacciona a los avisos. */
 export function playLevel(opts: BotOptions): BotRun {
   const content = loadContent(rawContent);
-  const level = content.get(CONTENT.levels).find((l: LevelDef) => l.id === (opts.levelId ?? 'huerto_manana'));
-  if (!level) throw new Error('nivel desconocido');
+  const base = content.get(CONTENT.levels).find((l: LevelDef) => l.id === (opts.levelId ?? 'huerto_manana'));
+  if (!base) throw new Error('nivel desconocido');
+  const diff = opts.difficulty ? content.get(CONTENT.difficulty).find((d) => d.id === opts.difficulty) : undefined;
+  if (opts.difficulty && !diff) throw new Error('dificultad desconocida');
+  const level = diff ? applyDifficulty(base, diff, content.get(CONTENT.balance).economy.startGrains) : base;
   const session = new MatchSession({ content, seed: opts.seed, level });
-  const reaction = opts.reaction ?? 2;
+  const skill = SKILLS[opts.skill ?? 'perfecto'];
+  const rng = new Rng((opts.seed ^ 0xb07b07) >>> 0);
+  const perfect = (opts.skill ?? 'perfecto') === 'perfecto';
+  let reaction = opts.reaction ?? skill.reaction[0];
   const strategy = strategyFor(level.id);
   const order = strategy.order;
   const defCost = (id: string): number => content.getById(CONTENT.defenses, id).cost;
@@ -115,16 +151,17 @@ export function playLevel(opts: BotOptions): BotRun {
   session.events.on('wave/warning', (e) => {
     warnLane = e.lane;
     warnAt = session.ctx.rules.time;
-    warnDone = false;
+    warnDone = !perfect && rng.next() < skill.missWarning;
+    if (!perfect && opts.reaction === undefined) reaction = skill.reaction[0] + rng.next() * (skill.reaction[1] - skill.reaction[0]);
   });
   const dt = session.clock.fixedDt;
   const limit = Math.round((opts.maxSeconds ?? 600) / dt);
-  const think = Math.round(0.5 / dt);
+  const think = Math.round(skill.think / dt);
   for (let i = 0; i < limit && !session.result; i++) {
     session.step();
     if (i % think !== 0) continue;
     // 1. Migas: se recogen todas.
-    for (const id of session.ctx.world.query('pickup')) if (!session.ctx.world.isPendingDestroy(id)) session.enqueue({ type: 'collectPickup', id });
+    for (const id of session.ctx.world.query('pickup')) if (!session.ctx.world.isPendingDestroy(id) && (perfect || rng.next() < skill.crumb)) session.enqueue({ type: 'collectPickup', id });
     // 2. Reacción al aviso (con retraso humano): tiza y refuerzo en el carril de la avalancha.
     if (warnLane !== null && !warnDone && session.ctx.rules.time - warnAt >= reaction) {
       warnDone = true;
@@ -150,7 +187,11 @@ export function playLevel(opts: BotOptions): BotRun {
     // Tampoco se reconstruye detrás de una hormiga que ya se coló en el carril: sería regalarle comida eterna (ningún tirador la alcanza).
     const innermost = [Infinity, Infinity, Infinity, Infinity, Infinity];
     for (const a of session.snapshot().ants) if (a.layer !== 'air' && a.x < LEAK_X && a.x < (innermost[a.lane] ?? Infinity)) innermost[a.lane] = a.x;
-    const next = order.find((b) => session.defenseAt({ row: b.row, col: b.col }) === null && (b.col > 1 || innermost[b.row] === Infinity) && placeable(session, b));
+    if (!perfect && rng.next() >= skill.act) continue;
+    const open = order.filter((b) => session.defenseAt({ row: b.row, col: b.col }) === null && (b.col > 1 || innermost[b.row] === Infinity) && placeable(session, b));
+    // Un fallo humano: se construye otra pieza del plan (la que pueda pagar) en vez de la que tocaba.
+    const slip = !perfect && rng.next() < skill.slip ? open.filter((b) => session.grains >= defCost(b.defId)) : [];
+    const next = slip.length > 0 ? slip[rng.int(0, slip.length - 1)] : open[0];
     if (next && session.grains >= defCost(next.defId)) session.enqueue({ type: 'place', defId: next.defId, cell: { row: next.row, col: next.col } });
   }
   return { result: session.result, seconds: session.ctx.rules.time, session, warningPlacements };

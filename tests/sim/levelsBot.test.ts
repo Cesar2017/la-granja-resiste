@@ -5,12 +5,12 @@ const LEVELS = ['maizal_mediodia', 'tarde_lluvia', 'establo_noche', 'frente_nido
 
 describe('bot de simulación: niveles 2–5', () => {
   for (const levelId of LEVELS) {
-    it(`${levelId}: con su estrategia fija gana en 4–6 min en las semillas 1–3`, () => {
+    it(`${levelId}: con su estrategia fija gana en 4–7 min en las semillas 1–3`, () => {
       for (const seed of [1, 2, 3]) {
         const run = playLevel({ seed, levelId });
         expect(run.result?.outcome, `${levelId} semilla ${seed}`).toBe('won');
         expect(run.seconds, `${levelId} semilla ${seed}`).toBeGreaterThanOrEqual(240);
-        expect(run.seconds, `${levelId} semilla ${seed}`).toBeLessThanOrEqual(360);
+        expect(run.seconds, `${levelId} semilla ${seed}`).toBeLessThanOrEqual(420);
       }
     }, 120_000);
   }

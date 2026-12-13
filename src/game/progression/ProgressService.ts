@@ -15,7 +15,7 @@ import {
   type ProgressState,
   type ProgressionRules,
 } from '../../engine/progression';
-import { SettingsStore, type StorageAdapter } from '../../engine/save';
+import { SettingsStore, type LoadStatus, type StorageAdapter } from '../../engine/save';
 
 export const PROGRESS_KEY = 'lgr:progress';
 
@@ -79,7 +79,12 @@ export class ProgressService {
     private readonly achievementRules: readonly AchievementRule[] = [],
   ) {
     this.state = initialProgress(rules);
-    this.store = new SettingsStore(adapter, PROGRESS_KEY, ProgressDataSchema, toData(this.state, this.extra), logger);
+    this.store = new SettingsStore(adapter, PROGRESS_KEY, ProgressDataSchema, toData(this.state, this.extra), logger, { version: 1 });
+  }
+
+  /** Cómo salió la carga del avance (para avisar si se recuperó una copia). */
+  get loadStatus(): LoadStatus {
+    return this.store.loadStatus;
   }
 
   get current(): ProgressState {

@@ -7,6 +7,7 @@ import { CONTEXTS, registerAbilityHandlers, registerGameplayHandlers, registerPl
 import { PlacementController } from '../../game/input/PlacementController';
 import { MatchSession } from '../../game/session';
 import { colorblindCameraCount } from '../accessibility';
+import { FrameStats, FxBudget, Profiler } from '../../engine/perf';
 import { PINCH_EVENT } from '../input/installInput';
 import { PROGRESS_SERVICE, SETTINGS_SERVICE, getAnimations, getContent, getCore, getInput, getUiBlocker, isDebugAvailable, isTestMode } from '../AppContext';
 import { ProceduralAnimator } from '../animation/ProceduralAnimator';
@@ -81,6 +82,11 @@ export class GameScene extends Phaser.Scene {
   private resultShown = false;
   private levelId: string | null = null;
   private cameraDirector: CameraDirector | null = null;
+  private readonly frameStats = new FrameStats();
+  private readonly fxBudget = new FxBudget();
+  private profiler: Profiler | null = null;
+  private perfClock = 0;
+  private perfLines: string[] = [];
   private environment: Environment | null = null;
   private minis: MiniCameras | null = null;
   private uiObjects: Phaser.GameObjects.GameObject[] = [];
@@ -119,7 +125,8 @@ export class GameScene extends Phaser.Scene {
     const scenarios = content.get(CONTENT.scenarios);
     const wanted = (isDebugAvailable() ? params.get('scenario') : null) ?? levelDef?.scenario ?? 'huerto_manana';
     const scenario = scenarios.find((s) => s.id === wanted) ?? scenarios[0];
-    this.session = new MatchSession({ content, seed, rows: ROWS, cols: COLS, ...(level ? { level } : {}), ...(scenario ? { scenario } : {}), ...(grains !== undefined && Number.isFinite(grains) ? { startGrains: grains } : {}), ...(isDebugAvailable() && params.get('ready') === '1' ? { abilitiesReady: true } : {}) });
+    this.profiler = isDebugAvailable() || params.get('perf') === '1' ? new Profiler() : null;
+    this.session = new MatchSession({ content, seed, ...(this.profiler ? { profiler: this.profiler } : {}), rows: ROWS, cols: COLS, ...(level ? { level } : {}), ...(scenario ? { scenario } : {}), ...(grains !== undefined && Number.isFinite(grains) ? { startGrains: grains } : {}), ...(isDebugAvailable() && params.get('ready') === '1' ? { abilitiesReady: true } : {}) });
     this.grid = this.session.ctx.grid;
     applyTestTerrain(this.grid);
     this.projection = createBoardProjection(ROWS, COLS);
@@ -139,6 +146,7 @@ export class GameScene extends Phaser.Scene {
     this.ants = new AntLayer(deps, this.session, this.projection, walkStyle);
     this.defenses = new DefenseLayer(deps, this.session, this.projection);
     this.combat = new CombatLayer(this, this.session, this.projection);
+    this.combat.fxBudget = this.fxBudget;
     this.seeds = new SeedFlight(deps, this.session, (id) => this.defenses.positionOf(id));
     this.simPanel = isDebugAvailable() ? new SimPanel(this, this.session, this.projection, getUiBlocker(this)) : null;
 
@@ -332,6 +340,7 @@ export class GameScene extends Phaser.Scene {
 
   override update(_time: number, delta: number): void {
     const dt = delta / 1000;
+    this.trackPerformance(delta, dt);
     const alpha = this.session.advance(dt);
     this.tickTutorial(dt);
     this.cameraDirector?.update(dt);
@@ -355,11 +364,26 @@ export class GameScene extends Phaser.Scene {
     // el primer 'pointermove' tras pulsar un botón de otra escena (p. ej. el de pausa del HUD).
     const showHover = !(pointer.wasTouch && !pointer.isDown);
     this.board.setHover(showHover ? this.cellUnder(pointer) : null);
-    this.debug?.update(this.game.loop.actualFps, pointer, this.board.hovered);
+    this.debug?.update(this.game.loop.actualFps, pointer, this.board.hovered, this.perfLines);
     this.updateWarning();
     if (this.cameraDirector?.mode === 'planner') this.heatmap?.render();
     const result = this.session.result;
     if (result && !this.resultShown) this.showResult(result);
+  }
+
+  /** Tiempos de frame: alimenta el presupuesto de efectos y, con Profiler, el panel de depuración (cada 0,5 s). */
+  private trackPerformance(deltaMs: number, dt: number): void {
+    this.frameStats.push(deltaMs);
+    this.perfClock += dt;
+    if (this.perfClock < 0.5) return;
+    const elapsed = this.perfClock;
+    this.perfClock = 0;
+    this.fxBudget.update(this.frameStats.p95(), elapsed);
+    if (!this.debug?.visible || !this.profiler) return;
+    const top = this.profiler.snapshot().filter((s) => s.id !== 'tick').slice(0, 3);
+    const tick = this.profiler.snapshot().find((s) => s.id === 'tick');
+    this.perfLines = [`frame p95: ${this.frameStats.p95().toFixed(1)} ms · efectos ${(this.fxBudget.scale * 100).toFixed(0)} %`, `tick: ${tick ? tick.avgMs.toFixed(2) : '-'} ms · ${top.map((s) => `${s.id} ${s.avgMs.toFixed(2)}`).join(' · ')}`];
+    this.profiler.reset();
   }
 
   /** Plano del granjero: capa táctica en su zona del mundo, vista por la segunda cámara. */
@@ -656,6 +680,8 @@ export class GameScene extends Phaser.Scene {
       defenses: () => this.session.defenseSnapshot(),
       /** Accesibilidad (Fase 11 T5): cuántas cámaras llevan el filtro de daltonismo. */
       a11y: { colorblindCameras: () => colorblindCameraCount(this.game) },
+      /** Rendimiento (Fase 12). */
+      perf: { p95: () => this.frameStats.p95(), avg: () => this.frameStats.avg(), fxScale: () => this.fxBudget.scale, reset: () => this.frameStats.reset(), profiled: () => this.profiler !== null },
       touchUi: () => (this.scene.get(SCENES.hud) as HudScene).touchState(),
       camera: { mode: () => this.cameraDirector?.mode ?? 'lateral', toggle: () => this.toggleCamera(), zoom: () => this.cameraDirector?.zoom ?? 1 },
       /** Oleadas y reglas (Fase 7). */
@@ -699,6 +725,7 @@ export class GameScene extends Phaser.Scene {
         },
         authorTrail: (fromLane: number, crossLanes: number) => this.session.enqueue({ type: 'debug', op: { op: 'authorTrail', fromLane, crossLanes } }),
         antCount: () => this.ants.count,
+        place: (defId: string, row: number, col: number) => this.session.enqueue({ type: 'place', defId, cell: { row, col } }),
         fire: (projectileId: string, lane: number, x: number, toX?: number) =>
           this.session.enqueue({ type: 'debug', op: { op: 'fireProjectile', projectileId, lane, x, ...(toX !== undefined ? { toX } : {}) } }),
         projectiles: () => this.session.ctx.projectiles.active.length,

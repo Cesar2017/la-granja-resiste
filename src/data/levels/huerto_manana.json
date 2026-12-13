@@ -41,13 +41,13 @@
       },
       {
         "type": "wave",
-        "budget": 3,
+        "budget": 4,
         "pool": [
           {
             "antId": "obrera"
           }
         ],
-        "spacing": 4
+        "spacing": 4.0
       },
       {
         "type": "calm",
@@ -55,7 +55,7 @@
       },
       {
         "type": "wave",
-        "budget": 5,
+        "budget": 8,
         "pool": [
           {
             "antId": "obrera"
@@ -69,7 +69,7 @@
       },
       {
         "type": "wave",
-        "budget": 7,
+        "budget": 10,
         "pool": [
           {
             "antId": "obrera",
@@ -80,7 +80,7 @@
             "weight": 1
           }
         ],
-        "spacing": 3
+        "spacing": 3.0
       },
       {
         "type": "calm",
@@ -88,7 +88,7 @@
       },
       {
         "type": "wave",
-        "budget": 9,
+        "budget": 14,
         "pool": [
           {
             "antId": "obrera",
@@ -126,7 +126,7 @@
       },
       {
         "type": "wave",
-        "budget": 10,
+        "budget": 15,
         "pool": [
           {
             "antId": "obrera",
@@ -145,7 +145,7 @@
       },
       {
         "type": "wave",
-        "budget": 12,
+        "budget": 18,
         "pool": [
           {
             "antId": "obrera",
@@ -156,7 +156,7 @@
             "weight": 2
           }
         ],
-        "spacing": 2
+        "spacing": 2.0
       },
       {
         "type": "calm",

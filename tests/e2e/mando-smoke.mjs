@@ -93,7 +93,7 @@ async function open(query, mapping = 'standard') {
   const b = await open('&level=1');
   await b.page.mouse.click(640, 490); // Ajustes
   await b.page.waitForTimeout(400);
-  await b.page.mouse.click(640, 390); // Controles
+  await b.page.mouse.click(640, 565); // Controles
   await b.page.waitForTimeout(400);
   await b.page.mouse.click(360, 50); // pestaña Mando
   await b.page.waitForTimeout(300);
@@ -104,7 +104,7 @@ async function open(query, mapping = 'standard') {
   await b.page.waitForTimeout(300);
   await b.page.mouse.click(900, 665); // Volver a ajustes
   await b.page.waitForTimeout(300);
-  await b.page.mouse.click(900, 650); // Volver al menú
+  await b.page.mouse.click(900, 680); // Volver al menú
   await b.page.waitForTimeout(400);
   await b.tap('A');
   await b.page.waitForTimeout(500);

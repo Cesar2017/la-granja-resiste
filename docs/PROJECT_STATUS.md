@@ -1,6 +1,6 @@
 # PROJECT_STATUS — La Granja Resiste
 
-**Última actualización:** 2026-12-13 · **Fase actual:** 11 ✅ (5 tareas: pantalla de ajustes; tutorial guiado; reasignar controles; mando; táctil y accesibilidad); Fase 10 ✅ (3 tareas: progresión por desbloqueos; niveles 2–5 equilibrados con el bot y filtro por lo desbloqueado; pantalla de niveles, «¡Nuevo!» en resultados, logros y dificultades); Fase 9 ✅ (3 tareas: cámaras con tomas, escenarios y entorno, minimapa y seguimiento de la Reina; Fase 8 ✅ cerrada con 12 objetos, 5 hormigas avanzadas, ladrona y reina; + mejoras de plantas: cultivos, 14 plantas por familias y selección de 7); siguiente: Fase 12 (persistencia, balance y rendimiento)
+**Última actualización:** 2026-12-13 · **Fase actual:** 12 ✅ (3 tareas: guardado robusto; bot de balance por lotes y niveles ajustados; rendimiento medido y efectos adaptativos); Fase 11 ✅ (5 tareas: pantalla de ajustes; tutorial guiado; reasignar controles; mando; táctil y accesibilidad); Fase 10 ✅ (3 tareas: progresión por desbloqueos; niveles 2–5 equilibrados con el bot y filtro por lo desbloqueado; pantalla de niveles, «¡Nuevo!» en resultados, logros y dificultades); Fase 9 ✅ (3 tareas: cámaras con tomas, escenarios y entorno, minimapa y seguimiento de la Reina; Fase 8 ✅ cerrada con 12 objetos, 5 hormigas avanzadas, ladrona y reina; + mejoras de plantas: cultivos, 14 plantas por familias y selección de 7); siguiente: Fase 13 (pruebas, pulido y publicación).
 
 ## Resumen
 
@@ -103,6 +103,25 @@ Ninguno. Las preguntas de diseño Q1–Q10 se resolvieron con el criterio del ar
 - Cortadora, alada, excavadora, ácida y puente en `ants.json` con las cifras del diseño; ganchos `onCreate`/`update` por tipo y `AntBehaviorSystem`. Terreno lento aplicado de verdad (charco y barro frenan a las terrestres; la puente lo ignora y 3 juntas hacen pasarela).
 - Pruebas de contraestrategia (`HormigasAvanzadas.test.ts`): gallina y abejas no dañan a la cortadora y la catapulta sí; la alada pasa fardos y charcos y solo caen ante gato, abejas y la púa al aire; la excavadora cava solo el primer obstáculo; la ácida hace ×3 a inflamables a 2 casillas; la puente ignora barro y trampa. Sin cambios en `src/engine/`.
 - Pendiente (tarea 3): ladrona y reina (BehaviorTree). Ninguna oleada usa aún estas hormigas (niveles, Fase 10). Sin arte propio para el escupitajo ácido (círculo de color) ni `wetVariant` de la lluvia.
+
+### Fase 12 · tarea 3 — rendimiento (ADR-059)
+- `engine/perf`: `Profiler` (tiempo por sistema y tick, ventana con `reset`), `FrameStats` (anillo de 240 frames: media, p95, FPS) y `FxBudget` (escala de efectos 100/60/30/10 % según el p95, con histéresis y 1 s de espera). `MatchSession` acepta un `profiler` opcional (mismo hash con y sin él: probado).
+- `GameScene` mide cada frame, alimenta el `FxBudget` cada 0,5 s y lo pasa a `CombatLayer` (tope de textos/bocanadas flotantes). Con `?perf=1` o en depuración activa el Profiler y el panel F1 muestra «frame p95», la escala de efectos y los 3 sistemas más caros. Hook `perf.*` en `__LGR_TEST__`.
+- **Medido:** escenario de estrés (45 defensas + 200 hormigas, `tests/perf/stress.test.ts`): **0,8 ms por tick** de media (presupuesto 4 ms); el sistema más caro es `defense` (0,26 ms), seguido de `laneIndex` y `projectile`. En el navegador (`npm run test:smoke20`, sin GPU: dibujo por software) con 45 defensas y ≈ 180 hormigas simuladas + 100 vistas extra: p95 de frame **20–27 ms** y el presupuesto de efectos baja solo al 10–30 %.
+- **Límites:** el objetivo «p95 ≤ 16,6 ms» **no está verificado en un equipo con GPU** (el navegador sin cabeza dibuja por software; el smoke solo exige ≤ 50 ms). No hay un sistema de partículas (solo textos y bocanadas flotantes, que son lo que el presupuesto reduce) ni se llegó a 100 proyectiles simultáneos (el estrés da ≈ 17). Las 4 cámaras del estrés no se midieron aparte. No hay culling de vistas fuera de cámara. `maxParticles` de `balance.json` sigue sin usarse.
+- Pruebas: `perf.test.ts` (8), `stress.test.ts` (3) y `test:smoke20` (5/5).
+
+### Fase 12 · tarea 2 — balance por lotes (ADR-058, informe en `docs/BALANCE_REPORT.md`)
+- `tests/sim/bot.ts` gana **pericia** (`perfecto` = el de siempre, `medio`, `torpe`: fallos reproducibles con `Rng`) y **dificultad**; `tests/balance/run-balance.ts` juega N partidas por nivel y resume victorias, duración y granero.
+- Con el bot medio en Normal (200 partidas): 78,5 % / 66 % / 78,5 % / 60 % / 71 % (objetivo 60–80 %). Para lograrlo se tocaron los datos de los niveles 1, 2, 4 y 5 (ver el informe). `levelsBot.test.ts` admite ahora hasta 420 s.
+- Pruebas: `tests/balance/balance.test.ts` (reproducibilidad, perfecto ≥ medio ≥ torpe, tranquila ≥ normal ≥ tormenta en un nivel).
+- **Límites:** el bot no es una persona; las dificultades tranquila/tormenta no se ordenan bien en los niveles 4–5 (`waveBudgetMul` no escala avalanchas); niveles 1, 2 y 4 superan los 6 min con el bot perfecto; no se hicieron las 1000 partidas por nivel (200); ningún `provisional` retirado (falta validación humana, Fase 13).
+
+### Fase 12 · tarea 1 — guardado robusto (ADR-057)
+- `engine/save/migrations.ts`: `migrate` (pasos puros `v(n)→v(n+1)`; sin versión, versión **futura** o paso que falta → error sin lanzar), `canonicalJson` y `checksum` (FNV-1a). `SettingsStore` (que guardan ajustes y avance) acepta `{version, migrations}`, escribe `_sum` en cada guardado y, al cargar, rechaza lo que no cuadra; un guardado sin `_sum` (anterior) se acepta.
+- Recuperación: principal → copia `:bak` → valores de fábrica. Lo que no se pudo leer se guarda aparte en `<clave>:corrupt` (una sola vez) y `loadStatus` (`default|ok|migrated|backup|reset`) permite avisar: avisos en pantalla (`saveNotices.ts`) si se recuperó la copia, si se empezó de cero o si el navegador no deja guardar.
+- Pruebas: `migrations.test.ts` (11: cadena v1→v3 con un esquema de ejemplo, versión futura no se pisa, suma alterada → copia) y `npm run test:smoke19` (5/5: ajustes dañados con copia, versión 99, sin guardado).
+- Hoy ambos esquemas siguen en versión 1 (sin migraciones reales: el mecanismo está listo y probado). **No se hizo:** guardar al cerrar (`pagehide`: ya se guarda en cada cambio, sin nada pendiente), IndexedDB (no hay repeticiones ni historial), exportar/importar guardado.
 
 ### Fase 11 · tarea 5 — táctil y accesibilidad (ADR-056)
 - **Pinza de dos dedos:** `GestureRecognizer` emite `pinchStart/pinch/pinchEnd` (escala, desplazamiento del punto medio) cuando dos dedos bajan sin arrastrar; anula los toques de ambos y un tercer dedo se ignora. `PointerAdapter.onPinch` → evento `input/pinch` del juego → `GameScene` hace zoom y paneo en la vista lateral. Una pinza que empieza sobre un botón no mueve la cámara.

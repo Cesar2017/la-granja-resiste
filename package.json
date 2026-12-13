@@ -32,7 +32,9 @@
     "test:smoke15": "node tests/e2e/tutorial-smoke.mjs",
     "test:smoke16": "node tests/e2e/controles-smoke.mjs",
     "test:smoke17": "node tests/e2e/mando-smoke.mjs",
-    "test:smoke18": "node tests/e2e/tactil-accesibilidad-smoke.mjs"
+    "test:smoke18": "node tests/e2e/tactil-accesibilidad-smoke.mjs",
+    "test:smoke19": "node tests/e2e/guardado-smoke.mjs",
+    "test:smoke20": "node tests/e2e/rendimiento-smoke.mjs"
   },
   "dependencies": {
     "phaser": "^3.90.0",

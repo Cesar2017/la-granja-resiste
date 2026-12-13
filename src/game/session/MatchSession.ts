@@ -2,6 +2,7 @@ import { CommandQueue } from '../../engine/commands';
 import { EventBus } from '../../engine/core/EventBus';
 import { GameClock } from '../../engine/core/GameClock';
 import type { Logger } from '../../engine/core/Logger';
+import type { Profiler } from '../../engine/perf';
 import type { PlacementResult } from '../../engine/grid/PlacementRules';
 import { Rng } from '../../engine/core/Rng';
 import type { ContentRegistry } from '../../engine/data/ContentRegistry';
@@ -63,6 +64,8 @@ export interface MatchOptions {
   readonly level?: LevelDef;
   /** Escenario: la lluvia fija la marca `wet` toda la partida. */
   readonly scenario?: ScenarioDef;
+  /** Si se da, mide cuánto tarda cada sistema en cada tick (ms). No cambia la simulación. */
+  readonly profiler?: Profiler;
 }
 
 /** Una hormiga tal como la ven las vistas: posición actual y del tick anterior para interpolar con `alpha`. */
@@ -102,8 +105,10 @@ export class MatchSession {
   readonly events: EventBus<SimEvents>;
   private readonly systems: readonly SimSystem[];
   private pausedFlag = false;
+  private readonly profiler: Profiler | null;
 
   constructor(opts: MatchOptions) {
+    this.profiler = opts.profiler ?? null;
     const rows = opts.rows ?? 5;
     const cols = opts.cols ?? 9;
     const balance = opts.content.get(CONTENT.balance);
@@ -195,7 +200,18 @@ export class MatchSession {
   step(): void {
     if (this.ctx.rules.finished) return; // la partida terminó: la simulación se congela
     const dt = this.clock.fixedDt;
-    for (const system of this.systems) system.update(dt, this.ctx);
+    const prof = this.profiler;
+    if (prof) {
+      const tick0 = prof.now();
+      for (const system of this.systems) {
+        const t0 = prof.now();
+        system.update(dt, this.ctx);
+        prof.record(system.id, prof.now() - t0);
+      }
+      prof.record('tick', prof.now() - tick0);
+    } else {
+      for (const system of this.systems) system.update(dt, this.ctx);
+    }
     this.clock.step();
   }
 
