@@ -1,0 +1,56 @@
+[
+  {
+    "id": "lluvia",
+    "cooldown": 60,
+    "targeting": "none",
+    "effect": "global_status",
+    "params": { "status": "slow", "magnitude": 0.5, "duration": 8, "envFlag": "wet" },
+    "visual": { "icon": "ui/power/lluvia" },
+    "provisional": true
+  },
+  {
+    "id": "gallo_amanecer",
+    "cooldown": 45,
+    "targeting": "none",
+    "effect": "global_status",
+    "params": { "status": "stun", "duration": 2 },
+    "visual": { "icon": "ui/power/gallo_amanecer" },
+    "provisional": true
+  },
+  {
+    "id": "perro_pastor",
+    "cooldown": 90,
+    "targeting": "lane",
+    "effect": "lane_sweep",
+    "params": {},
+    "visual": { "icon": "ui/power/perro_pastor" },
+    "provisional": true
+  },
+  {
+    "id": "humo_fogon",
+    "cooldown": 50,
+    "targeting": "none",
+    "effect": "pheromone_clear",
+    "params": {},
+    "visual": { "icon": "ui/power/humo_fogon" },
+    "provisional": true
+  },
+  {
+    "id": "cosecha",
+    "cooldown": 70,
+    "targeting": "none",
+    "effect": "producer_multiplier",
+    "params": { "multiplier": 2, "duration": 15 },
+    "visual": { "icon": "ui/power/cosecha" },
+    "provisional": true
+  },
+  {
+    "id": "mano_abuela",
+    "cooldown": 30,
+    "targeting": "defense_then_cell",
+    "effect": "move_defense",
+    "params": {},
+    "visual": { "icon": "ui/power/mano_abuela" },
+    "provisional": true
+  }
+]

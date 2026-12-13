@@ -1,0 +1,209 @@
+[
+  {
+    "id": "obrera",
+    "health": 100,
+    "speed": 0.25,
+    "tags": [
+      "obrera"
+    ],
+    "bite": {
+      "damage": 10,
+      "cooldown": 1
+    },
+    "granaryDamage": 10,
+    "threat": 1,
+    "behavior": "obrera",
+    "navigation": "pheromone",
+    "leavesTrail": true,
+    "visual": {
+      "character": "ant_obrera"
+    },
+    "provisional": true
+  },
+  {
+    "id": "soldado",
+    "health": 180,
+    "speed": 0.22,
+    "tags": [
+      "soldado"
+    ],
+    "bite": {
+      "damage": 10,
+      "cooldown": 1,
+      "multipliersVsTags": {
+        "muro": 2
+      }
+    },
+    "granaryDamage": 15,
+    "threat": 2,
+    "behavior": "obrera",
+    "navigation": "pheromone",
+    "leavesTrail": false,
+    "visual": {
+      "character": "ant_soldado"
+    },
+    "provisional": true
+  },
+  {
+    "id": "cortadora",
+    "health": 140,
+    "speed": 0.22,
+    "tags": [
+      "cortadora"
+    ],
+    "bite": {
+      "damage": 10,
+      "cooldown": 1
+    },
+    "granaryDamage": 10,
+    "threat": 2,
+    "behavior": "cortadora",
+    "navigation": "pheromone",
+    "leavesTrail": false,
+    "visual": {
+      "character": "ant_cortadora"
+    },
+    "provisional": true
+  },
+  {
+    "id": "alada",
+    "health": 80,
+    "speed": 0.35,
+    "tags": [
+      "alada"
+    ],
+    "layer": "air",
+    "bite": {
+      "damage": 8,
+      "cooldown": 1
+    },
+    "granaryDamage": 10,
+    "threat": 2,
+    "behavior": "alada",
+    "navigation": "pheromone",
+    "leavesTrail": false,
+    "visual": {
+      "character": "ant_alada"
+    },
+    "provisional": true
+  },
+  {
+    "id": "excavadora",
+    "health": 150,
+    "speed": 0.2,
+    "tags": [
+      "excavadora"
+    ],
+    "bite": {
+      "damage": 10,
+      "cooldown": 1
+    },
+    "granaryDamage": 10,
+    "threat": 3,
+    "behavior": "excavadora",
+    "navigation": "pheromone",
+    "leavesTrail": false,
+    "visual": {
+      "character": "ant_excavadora"
+    },
+    "provisional": true
+  },
+  {
+    "id": "acida",
+    "health": 90,
+    "speed": 0.22,
+    "tags": [
+      "acida"
+    ],
+    "granaryDamage": 10,
+    "threat": 3,
+    "behavior": "acida",
+    "navigation": "pheromone",
+    "leavesTrail": false,
+    "params": {
+      "range": 2,
+      "cooldown": 2,
+      "projectile": "acido"
+    },
+    "visual": {
+      "character": "ant_acida"
+    },
+    "provisional": true
+  },
+  {
+    "id": "puente",
+    "health": 110,
+    "speed": 0.24,
+    "tags": [
+      "puente"
+    ],
+    "bite": {
+      "damage": 10,
+      "cooldown": 1
+    },
+    "granaryDamage": 10,
+    "threat": 2,
+    "behavior": "puente",
+    "navigation": "pheromone",
+    "leavesTrail": false,
+    "visual": {
+      "character": "ant_puente"
+    },
+    "provisional": true
+  },
+  {
+    "id": "ladrona",
+    "health": 90,
+    "speed": 0.45,
+    "tags": [
+      "ladrona"
+    ],
+    "granaryDamage": 0,
+    "threat": 3,
+    "behavior": "ladrona",
+    "navigation": "seek_target",
+    "leavesTrail": false,
+    "params": {
+      "target": "molino_viento",
+      "steal": 25,
+      "stealTime": 1.5
+    },
+    "visual": {
+      "character": "ant_ladrona"
+    },
+    "provisional": true
+  },
+  {
+    "id": "reina",
+    "health": 3000,
+    "speed": 0.08,
+    "tags": [
+      "reina",
+      "jefe"
+    ],
+    "bite": {
+      "damage": 40,
+      "cooldown": 1.5
+    },
+    "granaryDamage": 100,
+    "threat": 40,
+    "immunities": [
+      "stun"
+    ],
+    "dropsCrumbs": 5,
+    "behavior": "reina",
+    "navigation": "pheromone",
+    "leavesTrail": false,
+    "params": {
+      "rewriteEvery": 20,
+      "crossLanes": 2,
+      "layEvery": 12,
+      "layCount": 2,
+      "layAnt": "obrera"
+    },
+    "visual": {
+      "character": "ant_reina"
+    },
+    "provisional": true
+  }
+]

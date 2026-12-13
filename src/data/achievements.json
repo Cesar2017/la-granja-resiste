@@ -1,0 +1,9 @@
+[
+  { "id": "primera_cosecha", "stat": "wins", "gte": 1, "provisional": true },
+  { "id": "granjero_constante", "stat": "wins", "gte": 5, "provisional": true },
+  { "id": "hormiguicida", "stat": "antsDefeated", "gte": 500, "provisional": true },
+  { "id": "recolector_de_migas", "stat": "crumbs", "gte": 150, "provisional": true },
+  { "id": "granero_intacto", "stat": "flawlessWins", "gte": 1, "provisional": true },
+  { "id": "tres_estrellas", "stat": "threeStarWins", "gte": 1, "provisional": true },
+  { "id": "campeon_del_campo", "stat": "levelsWon", "gte": 5, "provisional": true }
+]

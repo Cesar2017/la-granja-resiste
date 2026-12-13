@@ -1,0 +1,50 @@
+[
+  {
+    "id": "slow",
+    "stacking": "max",
+    "modifiers": {
+      "speedMul": 0.6
+    },
+    "provisional": true
+  },
+  {
+    "id": "stun",
+    "stacking": "refresh",
+    "blocksActions": true,
+    "provisional": true
+  },
+  {
+    "id": "root",
+    "stacking": "refresh",
+    "modifiers": {
+      "speedMul": 0
+    },
+    "provisional": true
+  },
+  {
+    "id": "poison",
+    "stacking": "stack_intensity",
+    "maxStacks": 3,
+    "tickEvery": 1,
+    "dot": {
+      "amount": 3,
+      "type": "pure"
+    },
+    "provisional": true
+  },
+  {
+    "id": "scared",
+    "stacking": "refresh",
+    "provisional": true
+  },
+  {
+    "id": "burn",
+    "stacking": "refresh",
+    "tickEvery": 1,
+    "dot": {
+      "amount": 5,
+      "type": "fire"
+    },
+    "provisional": true
+  }
+]

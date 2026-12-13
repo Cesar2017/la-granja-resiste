@@ -1,0 +1,273 @@
+{
+  "id": "frente_nido",
+  "scenario": "frente_nido",
+  "grid": {
+    "rows": 5,
+    "cols": 9
+  },
+  "defenses": [
+    "molino_viento",
+    "fardo_paja",
+    "gallina",
+    "linea_tiza",
+    "espantapajaros",
+    "panal_abejas",
+    "aspersor",
+    "charco_barro",
+    "trampa_miel",
+    "catapulta_calabazas",
+    "gato_granero",
+    "ventilador_establo",
+    "planta_trigo",
+    "planta_cebada",
+    "planta_margarita",
+    "planta_maiz",
+    "planta_frijol",
+    "planta_guisante",
+    "planta_bellota",
+    "planta_chile",
+    "planta_cereza",
+    "planta_flor_miel",
+    "planta_carnivora",
+    "planta_cactus",
+    "planta_tomate_bomba",
+    "planta_patata_mina",
+    "planta_diente_leon",
+    "muro_calabaza",
+    "muro_batata",
+    "muro_repollo",
+    "muro_yuca"
+  ],
+  "loadoutSize": 7,
+  "abilities": [
+    "lluvia",
+    "gallo_amanecer",
+    "humo_fogon",
+    "cosecha",
+    "perro_pastor",
+    "mano_abuela"
+  ],
+  "script": {
+    "segments": [
+      {
+        "type": "calm",
+        "duration": 21
+      },
+      {
+        "type": "wave",
+        "budget": 6,
+        "pool": [
+          {
+            "antId": "obrera",
+            "weight": 3
+          },
+          {
+            "antId": "soldado",
+            "weight": 2
+          },
+          {
+            "antId": "cortadora"
+          }
+        ],
+        "spacing": 3.4
+      },
+      {
+        "type": "calm",
+        "duration": 17
+      },
+      {
+        "type": "wave",
+        "budget": 8,
+        "pool": [
+          {
+            "antId": "obrera",
+            "weight": 2
+          },
+          {
+            "antId": "soldado"
+          },
+          {
+            "antId": "cortadora"
+          },
+          {
+            "antId": "alada"
+          },
+          {
+            "antId": "excavadora"
+          }
+        ],
+        "spacing": 3.1
+      },
+      {
+        "type": "calm",
+        "duration": 15
+      },
+      {
+        "type": "wave",
+        "budget": 10,
+        "pool": [
+          {
+            "antId": "soldado"
+          },
+          {
+            "antId": "cortadora"
+          },
+          {
+            "antId": "alada"
+          },
+          {
+            "antId": "excavadora"
+          },
+          {
+            "antId": "acida"
+          }
+        ],
+        "spacing": 2.8
+      },
+      {
+        "type": "calm",
+        "duration": 13
+      },
+      {
+        "type": "wave",
+        "budget": 12,
+        "pool": [
+          {
+            "antId": "soldado"
+          },
+          {
+            "antId": "cortadora"
+          },
+          {
+            "antId": "puente"
+          },
+          {
+            "antId": "excavadora"
+          },
+          {
+            "antId": "ladrona"
+          }
+        ],
+        "spacing": 2.5
+      },
+      {
+        "type": "calm",
+        "duration": 11
+      },
+      {
+        "type": "avalanche",
+        "kind": "mid",
+        "multiplier": [
+          3,
+          4
+        ],
+        "base": [
+          {
+            "antId": "soldado",
+            "count": 3
+          },
+          {
+            "antId": "cortadora",
+            "count": 1
+          },
+          {
+            "antId": "alada",
+            "count": 1
+          }
+        ],
+        "crossLanes": 1
+      },
+      {
+        "type": "wave",
+        "budget": 12,
+        "pool": [
+          {
+            "antId": "soldado"
+          },
+          {
+            "antId": "cortadora"
+          },
+          {
+            "antId": "alada"
+          },
+          {
+            "antId": "excavadora"
+          },
+          {
+            "antId": "acida"
+          },
+          {
+            "antId": "ladrona"
+          }
+        ],
+        "spacing": 2.4
+      },
+      {
+        "type": "calm",
+        "duration": 15
+      },
+      {
+        "type": "wave",
+        "budget": 13,
+        "pool": [
+          {
+            "antId": "soldado"
+          },
+          {
+            "antId": "cortadora"
+          },
+          {
+            "antId": "alada"
+          },
+          {
+            "antId": "excavadora"
+          },
+          {
+            "antId": "acida"
+          },
+          {
+            "antId": "puente"
+          }
+        ],
+        "spacing": 2.3
+      },
+      {
+        "type": "calm",
+        "duration": 13
+      },
+      {
+        "type": "avalanche",
+        "kind": "final",
+        "multiplier": [
+          3,
+          3
+        ],
+        "base": [
+          {
+            "antId": "soldado",
+            "count": 5
+          },
+          {
+            "antId": "cortadora",
+            "count": 2
+          },
+          {
+            "antId": "alada",
+            "count": 1
+          },
+          {
+            "antId": "excavadora",
+            "count": 2
+          }
+        ],
+        "crossLanes": 2
+      },
+      {
+        "type": "boss",
+        "antId": "reina",
+        "lane": 2
+      }
+    ]
+  },
+  "provisional": true
+}

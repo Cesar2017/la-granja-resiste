@@ -1,0 +1,184 @@
+{
+ "id": "granja_base",
+ "source": "assets-src/originals/base/granja_base.jpeg",
+ "sha256": "96d44e1322ec71b0e4a350fc8bab9e2d01f4e24b0b9618f9cf53d3996750e385",
+ "size": [1600, 533],
+ "background": {
+  "mode": "flat-flood",
+  "color": "#171A21",
+  "tolerance": 12,
+  "unmixBand": 3,
+  "protectThin": true
+ },
+ "excludeRows": [0, 1, 2, 3, 4],
+ "cell": 144,
+ "margin": 8,
+ "sprites": [
+  {
+   "frame": "obj/molino_viento",
+   "box": [23, 7, 86, 124],
+   "pivot": "ground"
+  },
+  {
+   "frame": "obj/fardo_paja",
+   "box": [140, 20, 122, 97],
+   "pivot": "ground"
+  },
+  {
+   "frame": "obj/espantapajaros",
+   "box": [286, 7, 98, 124],
+   "pivot": "ground"
+  },
+  {
+   "frame": "obj/gallina",
+   "box": [415, 7, 110, 123],
+   "pivot": "ground"
+  },
+  {
+   "frame": "obj/panal_abejas",
+   "box": [541, 13, 126, 109],
+   "pivot": "ground"
+  },
+  {
+   "frame": "obj/aspersor",
+   "box": [686, 7, 105, 123],
+   "pivot": "ground"
+  },
+  {
+   "frame": "obj/charco_barro",
+   "box": [812, 36, 122, 65],
+   "pivot": "ground"
+  },
+  {
+   "frame": "obj/trampa_miel",
+   "box": [946, 21, 123, 95],
+   "pivot": "ground"
+  },
+  {
+   "frame": "obj/catapulta_calabazas",
+   "box": [1080, 14, 123, 108],
+   "pivot": "ground"
+  },
+  {
+   "frame": "obj/linea_tiza",
+   "box": [1214, 37, 124, 64],
+   "pivot": "ground"
+  },
+  {
+   "frame": "obj/gato_granero",
+   "box": [1349, 28, 123, 82],
+   "pivot": "ground"
+  },
+  {
+   "frame": "obj/ventilador_establo",
+   "box": [1486, 7, 78, 123],
+   "pivot": "ground"
+  },
+  {
+   "frame": "ant/obrera",
+   "box": [7, 141, 121, 123],
+   "pivot": "ground",
+   "facing": "left"
+  },
+  {
+   "frame": "ant/soldado",
+   "box": [140, 142, 123, 122],
+   "pivot": "ground",
+   "facing": "left"
+  },
+  {
+   "frame": "ant/cortadora",
+   "box": [280, 141, 112, 123],
+   "pivot": "ground",
+   "facing": "left"
+  },
+  {
+   "frame": "ant/alada",
+   "box": [408, 143, 124, 121],
+   "pivot": "ground",
+   "facing": "left"
+  },
+  {
+   "frame": "ant/excavadora",
+   "box": [543, 157, 122, 91],
+   "pivot": "ground",
+   "facing": "left"
+  },
+  {
+   "frame": "ant/acida",
+   "box": [676, 150, 124, 105],
+   "pivot": "ground",
+   "facing": "left"
+  },
+  {
+   "frame": "ant/puente",
+   "box": [812, 170, 122, 68],
+   "pivot": "ground",
+   "facing": "left"
+  },
+  {
+   "frame": "ant/ladrona",
+   "box": [947, 142, 121, 122],
+   "pivot": "ground",
+   "facing": "left"
+  },
+  {
+   "frame": "ant/reina",
+   "box": [1084, 141, 116, 123],
+   "pivot": "ground",
+   "facing": "left"
+  },
+  {
+   "frame": "ui/power/lluvia",
+   "box": [4, 275, 124, 123],
+   "pivot": "center"
+  },
+  {
+   "frame": "ui/power/gallo_amanecer",
+   "box": [140, 276, 119, 122],
+   "pivot": "center"
+  },
+  {
+   "frame": "ui/power/perro_pastor",
+   "box": [273, 275, 124, 123],
+   "pivot": "center"
+  },
+  {
+   "frame": "ui/power/humo_fogon",
+   "box": [409, 276, 121, 123],
+   "pivot": "center"
+  },
+  {
+   "frame": "ui/power/cosecha",
+   "box": [544, 277, 119, 121],
+   "pivot": "center"
+  },
+  {
+   "frame": "ui/power/mano_abuela",
+   "box": [678, 275, 121, 124],
+   "pivot": "center"
+  },
+  {
+   "frame": "scene/granero",
+   "box": [5, 419, 123, 106],
+   "pivot": "ground"
+  },
+  {
+   "frame": "scene/nido",
+   "box": [139, 429, 123, 85],
+   "pivot": "ground"
+  },
+  {
+   "frame": "scene/grano",
+   "box": [291, 410, 88, 123],
+   "pivot": "center",
+   "edgeClipped": true
+  },
+  {
+   "frame": "scene/familia",
+   "box": [415, 409, 109, 124],
+   "pivot": "ground",
+   "edgeClipped": true
+  }
+ ]
+}

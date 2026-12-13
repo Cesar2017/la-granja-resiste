@@ -1,0 +1,5 @@
+[
+  { "id": "tranquila", "waveBudgetMul": 0.8, "startingGrainsMul": 1.25, "provisional": true },
+  { "id": "normal", "waveBudgetMul": 1, "startingGrainsMul": 1, "provisional": false },
+  { "id": "tormenta", "waveBudgetMul": 1.3, "startingGrainsMul": 0.9, "provisional": true }
+]

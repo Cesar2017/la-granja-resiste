@@ -1,0 +1,11 @@
+{
+  "levelId": "huerto_manana",
+  "steps": [
+    { "id": "molino", "text": "tutorial.molino", "until": { "type": "placed", "defId": "molino_viento" } },
+    { "id": "gallina", "text": "tutorial.gallina", "until": { "type": "placed", "defId": "gallina" } },
+    { "id": "tiza", "text": "tutorial.tiza", "until": { "type": "placed", "defId": "linea_tiza" } },
+    { "id": "migas", "text": "tutorial.migas", "until": { "type": "seconds", "seconds": 8 } },
+    { "id": "final", "text": "tutorial.final", "until": { "type": "seconds", "seconds": 7 } }
+  ],
+  "provisional": true
+}

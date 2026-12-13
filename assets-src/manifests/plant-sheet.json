@@ -1,0 +1,17 @@
+{
+ "id": "plantas_cultivos",
+ "source": "assets-src/originals/base/plantas-sprite-cultivos-semillas.png",
+ "sha256": "6fda5ba0ba62409aaa7f8baf25f8ff87793e121e56318cf6630371e4954cf8c2",
+ "size": [1536, 1024],
+ "grid": { "cols": 6, "rows": 6 },
+ "background": { "color": "#0f141a", "tolerance": 10, "glowReach": 90, "glowFull": 110, "glowRows": [0, 3, 5], "glowCols": [4, 5] },
+ "fps": 6,
+ "rows": [
+  { "name": "trigo", "prefix": "planta", "pivot": "ground" },
+  { "name": "maiz", "prefix": "planta", "pivot": "ground" },
+  { "name": "frijol", "prefix": "planta", "pivot": "ground" },
+  { "name": "cebada", "prefix": "planta", "pivot": "ground" },
+  { "name": "margarita", "prefix": "planta", "pivot": "ground" },
+  { "name": "vuelo", "prefix": "semilla", "pivot": "center" }
+ ]
+}

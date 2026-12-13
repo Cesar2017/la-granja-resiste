@@ -1,0 +1,606 @@
+[
+  {
+    "id": "molino_viento",
+    "cost": 50,
+    "health": 300,
+    "tags": [
+      "productor"
+    ],
+    "blocks": true,
+    "behavior": "producer",
+    "params": {
+      "every": 8,
+      "amount": 25
+    },
+    "visual": {
+      "character": "obj_molino_viento",
+      "icon": "obj/molino_viento"
+    },
+    "provisional": true
+  },
+  {
+    "id": "fardo_paja",
+    "cost": 25,
+    "health": 600,
+    "tags": [
+      "muro",
+      "inflamable"
+    ],
+    "blocks": true,
+    "behavior": "wall",
+    "visual": {
+      "character": "obj_fardo_paja",
+      "icon": "obj/fardo_paja"
+    },
+    "provisional": true
+  },
+  {
+    "id": "gallina",
+    "cost": 100,
+    "health": 300,
+    "blocks": true,
+    "behavior": "melee",
+    "params": {
+      "range": 1,
+      "damage": 100,
+      "cooldown": 2,
+      "delivery": "frontal"
+    },
+    "visual": {
+      "character": "obj_gallina",
+      "icon": "obj/gallina"
+    },
+    "provisional": true
+  },
+  {
+    "id": "linea_tiza",
+    "cost": 40,
+    "tags": [
+      "tiza"
+    ],
+    "behavior": "chalk",
+    "params": {
+      "divert": true,
+      "erase": true
+    },
+    "visual": {
+      "character": "obj_linea_tiza",
+      "icon": "obj/linea_tiza"
+    },
+    "provisional": true
+  },
+  {
+    "id": "espantapajaros",
+    "cost": 75,
+    "health": 800,
+    "tags": [
+      "muro"
+    ],
+    "blocks": true,
+    "behavior": "scare",
+    "params": {
+      "onlyTags": [
+        "obrera"
+      ],
+      "distance": 1,
+      "cooldown": 6
+    },
+    "visual": {
+      "character": "obj_espantapajaros",
+      "icon": "obj/espantapajaros"
+    },
+    "provisional": true
+  },
+  {
+    "id": "panal_abejas",
+    "cost": 125,
+    "health": 200,
+    "tags": [
+      "inflamable"
+    ],
+    "blocks": true,
+    "behavior": "lane_shooter",
+    "params": {
+      "projectile": "abeja",
+      "cooldown": 1.5
+    },
+    "visual": {
+      "character": "obj_panal_abejas",
+      "icon": "obj/panal_abejas"
+    },
+    "provisional": true
+  },
+  {
+    "id": "aspersor",
+    "cost": 100,
+    "health": 200,
+    "blocks": true,
+    "behavior": "aura",
+    "params": {
+      "slow": 0.4,
+      "pulse": 1,
+      "erasePheromone": true
+    },
+    "visual": {
+      "character": "obj_aspersor",
+      "icon": "obj/aspersor"
+    },
+    "provisional": true
+  },
+  {
+    "id": "charco_barro",
+    "cost": 50,
+    "tags": [
+      "suelo"
+    ],
+    "behavior": "trap",
+    "params": {
+      "duration": 3,
+      "consumable": false,
+      "ignoresTags": [
+        "puente"
+      ]
+    },
+    "visual": {
+      "character": "obj_charco_barro",
+      "icon": "obj/charco_barro"
+    },
+    "provisional": true
+  },
+  {
+    "id": "trampa_miel",
+    "cost": 75,
+    "tags": [
+      "suelo"
+    ],
+    "behavior": "trap",
+    "params": {
+      "duration": 3,
+      "consumable": true,
+      "holdUntilRescue": true
+    },
+    "visual": {
+      "character": "obj_trampa_miel",
+      "icon": "obj/trampa_miel"
+    },
+    "provisional": true
+  },
+  {
+    "id": "catapulta_calabazas",
+    "cost": 175,
+    "health": 250,
+    "blocks": true,
+    "behavior": "catapult",
+    "params": {
+      "projectile": "calabaza",
+      "cooldown": 3,
+      "minRange": 1
+    },
+    "visual": {
+      "character": "obj_catapulta_calabazas",
+      "icon": "obj/catapulta_calabazas"
+    },
+    "provisional": true
+  },
+  {
+    "id": "gato_granero",
+    "cost": 150,
+    "health": 250,
+    "blocks": true,
+    "behavior": "pouncer",
+    "params": {
+      "range": 3,
+      "damage": 60,
+      "cooldown": 1,
+      "priorityTags": [
+        "alada"
+      ],
+      "canHitAir": true
+    },
+    "visual": {
+      "character": "obj_gato_granero",
+      "icon": "obj/gato_granero"
+    },
+    "provisional": true
+  },
+  {
+    "id": "ventilador_establo",
+    "cost": 125,
+    "health": 250,
+    "blocks": true,
+    "behavior": "pusher",
+    "params": {
+      "every": 10,
+      "push": 1.5,
+      "airPushMul": 2
+    },
+    "visual": {
+      "character": "obj_ventilador_establo",
+      "icon": "obj/ventilador_establo"
+    },
+    "provisional": true
+  },
+  {
+    "id": "planta_trigo",
+    "cost": 25,
+    "health": 100,
+    "tags": [
+      "cultivo",
+      "productor"
+    ],
+    "blocks": true,
+    "behavior": "producer",
+    "params": {
+      "every": 5,
+      "amount": 10,
+      "furrowBonus": 1.5
+    },
+    "visual": {
+      "character": "obj_planta_trigo",
+      "icon": "planta/trigo/00"
+    },
+    "provisional": true
+  },
+  {
+    "id": "planta_cebada",
+    "cost": 40,
+    "health": 150,
+    "tags": [
+      "cultivo",
+      "productor"
+    ],
+    "blocks": true,
+    "behavior": "producer",
+    "params": {
+      "every": 6,
+      "amount": 15,
+      "furrowBonus": 1.5
+    },
+    "visual": {
+      "character": "obj_planta_cebada",
+      "icon": "planta/cebada/00"
+    },
+    "provisional": true
+  },
+  {
+    "id": "planta_margarita",
+    "cost": 50,
+    "health": 250,
+    "tags": [
+      "cultivo",
+      "productor"
+    ],
+    "blocks": true,
+    "behavior": "producer",
+    "params": {
+      "every": 8,
+      "amount": 25,
+      "furrowBonus": 1.5
+    },
+    "visual": {
+      "character": "obj_planta_margarita",
+      "icon": "planta/margarita/00"
+    },
+    "provisional": true
+  },
+  {
+    "id": "planta_maiz",
+    "cost": 100,
+    "health": 500,
+    "tags": [
+      "cultivo",
+      "productor"
+    ],
+    "blocks": true,
+    "behavior": "producer",
+    "params": {
+      "every": 10,
+      "amount": 50,
+      "furrowBonus": 1.5
+    },
+    "visual": {
+      "character": "obj_planta_maiz",
+      "icon": "planta/maiz/00"
+    },
+    "provisional": true
+  },
+  {
+    "id": "planta_frijol",
+    "cost": 175,
+    "health": 200,
+    "tags": [
+      "cultivo"
+    ],
+    "blocks": true,
+    "behavior": "lane_shooter",
+    "params": {
+      "projectile": "semilla",
+      "cooldown": 1.5,
+      "burst": 2
+    },
+    "visual": {
+      "character": "obj_planta_frijol",
+      "icon": "planta/frijol/00"
+    },
+    "provisional": true
+  },
+  {
+    "id": "planta_guisante",
+    "cost": 100,
+    "health": 200,
+    "tags": [
+      "cultivo"
+    ],
+    "blocks": true,
+    "behavior": "lane_shooter",
+    "params": {
+      "projectile": "guisante",
+      "cooldown": 1.5
+    },
+    "visual": {
+      "character": "obj_planta_guisante",
+      "icon": "planta/guisante/00"
+    },
+    "provisional": true
+  },
+  {
+    "id": "planta_bellota",
+    "cost": 125,
+    "health": 250,
+    "tags": [
+      "cultivo"
+    ],
+    "blocks": true,
+    "behavior": "lane_shooter",
+    "params": {
+      "projectile": "bellota",
+      "cooldown": 3.5
+    },
+    "visual": {
+      "character": "obj_planta_bellota",
+      "icon": "planta/bellota/00"
+    },
+    "provisional": true
+  },
+  {
+    "id": "planta_chile",
+    "cost": 150,
+    "health": 160,
+    "tags": [
+      "cultivo"
+    ],
+    "blocks": true,
+    "behavior": "lane_shooter",
+    "params": {
+      "projectile": "chile",
+      "cooldown": 1.8
+    },
+    "visual": {
+      "character": "obj_planta_chile",
+      "icon": "planta/chile/00"
+    },
+    "provisional": true
+  },
+  {
+    "id": "planta_cereza",
+    "cost": 125,
+    "health": 120,
+    "tags": [
+      "cultivo"
+    ],
+    "blocks": true,
+    "behavior": "catapult",
+    "params": {
+      "projectile": "cereza",
+      "cooldown": 3,
+      "minRange": 1.5
+    },
+    "visual": {
+      "character": "obj_planta_cereza",
+      "icon": "planta/cereza/00"
+    },
+    "provisional": true
+  },
+  {
+    "id": "planta_flor_miel",
+    "cost": 100,
+    "health": 150,
+    "tags": [
+      "cultivo"
+    ],
+    "blocks": true,
+    "behavior": "lane_shooter",
+    "params": {
+      "projectile": "miel",
+      "cooldown": 2
+    },
+    "visual": {
+      "character": "obj_planta_flor_miel",
+      "icon": "planta/miel/00"
+    },
+    "provisional": true
+  },
+  {
+    "id": "planta_carnivora",
+    "cost": 125,
+    "health": 250,
+    "tags": [
+      "cultivo"
+    ],
+    "blocks": true,
+    "behavior": "pouncer",
+    "params": {
+      "range": 1.3,
+      "damage": 400,
+      "cooldown": 20,
+      "digest": true
+    },
+    "visual": {
+      "character": "obj_planta_carnivora",
+      "icon": "planta/carnivora/00"
+    },
+    "provisional": true
+  },
+  {
+    "id": "planta_cactus",
+    "cost": 100,
+    "health": 450,
+    "armor": 0.2,
+    "tags": [
+      "cultivo"
+    ],
+    "blocks": true,
+    "behavior": "lane_shooter",
+    "params": {
+      "projectile": "pua",
+      "airProjectile": "pua_alta",
+      "cooldown": 1.4
+    },
+    "visual": {
+      "character": "obj_planta_cactus",
+      "icon": "planta/cactus/00"
+    },
+    "provisional": true
+  },
+  {
+    "id": "planta_tomate_bomba",
+    "cost": 125,
+    "health": 70,
+    "tags": [
+      "cultivo"
+    ],
+    "blocks": true,
+    "behavior": "explode",
+    "params": {
+      "trigger": "contact",
+      "radius": 1,
+      "damage": 220,
+      "damageType": "fire",
+      "fuse": 0.9
+    },
+    "visual": {
+      "character": "obj_planta_tomate_bomba",
+      "icon": "planta/tomate/00"
+    },
+    "provisional": true
+  },
+  {
+    "id": "planta_patata_mina",
+    "cost": 75,
+    "tags": [
+      "cultivo"
+    ],
+    "blocks": false,
+    "behavior": "explode",
+    "params": {
+      "trigger": "cell",
+      "armTime": 10,
+      "radius": 0.8,
+      "laneSpread": 0,
+      "damage": 350,
+      "fuse": 0.3
+    },
+    "visual": {
+      "character": "obj_planta_patata_mina",
+      "icon": "planta/patata/00"
+    },
+    "provisional": true
+  },
+  {
+    "id": "planta_diente_leon",
+    "cost": 75,
+    "health": 80,
+    "tags": [
+      "cultivo"
+    ],
+    "blocks": true,
+    "behavior": "explode",
+    "params": {
+      "trigger": "contact",
+      "radius": 1.5,
+      "laneSpread": 1,
+      "fuse": 0.8,
+      "status": "slow",
+      "statusDuration": 8,
+      "statusValue": 0.35,
+      "erasePheromone": true
+    },
+    "visual": {
+      "character": "obj_planta_diente_leon",
+      "icon": "planta/diente_leon/00"
+    },
+    "provisional": true
+  },
+  {
+    "id": "muro_calabaza",
+    "cost": 50,
+    "health": 700,
+    "armor": 0.3,
+    "tags": [
+      "cultivo",
+      "muro"
+    ],
+    "blocks": true,
+    "behavior": "wall",
+    "params": {},
+    "visual": {
+      "character": "obj_muro_calabaza",
+      "icon": "planta/calabaza/00"
+    },
+    "provisional": true
+  },
+  {
+    "id": "muro_batata",
+    "cost": 75,
+    "health": 900,
+    "armor": 0.4,
+    "tags": [
+      "cultivo",
+      "muro"
+    ],
+    "blocks": true,
+    "behavior": "wall",
+    "params": {},
+    "visual": {
+      "character": "obj_muro_batata",
+      "icon": "planta/batata/00"
+    },
+    "provisional": true
+  },
+  {
+    "id": "muro_repollo",
+    "cost": 75,
+    "health": 500,
+    "armor": 0.6,
+    "tags": [
+      "cultivo",
+      "muro"
+    ],
+    "blocks": true,
+    "behavior": "wall",
+    "params": {},
+    "visual": {
+      "character": "obj_muro_repollo",
+      "icon": "planta/repollo/00"
+    },
+    "provisional": true
+  },
+  {
+    "id": "muro_yuca",
+    "cost": 125,
+    "health": 1200,
+    "armor": 0.5,
+    "tags": [
+      "cultivo",
+      "muro"
+    ],
+    "blocks": true,
+    "behavior": "wall",
+    "params": {},
+    "visual": {
+      "character": "obj_muro_yuca",
+      "icon": "planta/yuca/00"
+    },
+    "provisional": true
+  }
+]

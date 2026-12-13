@@ -1,0 +1,121 @@
+{
+  "levelOrder": [
+    "huerto_manana",
+    "maizal_mediodia",
+    "tarde_lluvia",
+    "establo_noche",
+    "frente_nido"
+  ],
+  "initialUnlocks": {
+    "levels": [
+      "huerto_manana"
+    ],
+    "defenses": [
+      "molino_viento",
+      "fardo_paja",
+      "gallina",
+      "linea_tiza",
+      "planta_trigo",
+      "planta_margarita"
+    ],
+    "abilities": [
+      "lluvia"
+    ]
+  },
+  "unlocks": [
+    {
+      "onComplete": "huerto_manana",
+      "unlock": {
+        "levels": [
+          "maizal_mediodia"
+        ],
+        "defenses": [
+          "planta_guisante",
+          "planta_cebada",
+          "muro_calabaza"
+        ],
+        "abilities": [
+          "gallo_amanecer"
+        ]
+      },
+      "provisional": true
+    },
+    {
+      "onComplete": "maizal_mediodia",
+      "unlock": {
+        "levels": [
+          "tarde_lluvia"
+        ],
+        "defenses": [
+          "planta_frijol",
+          "planta_bellota",
+          "charco_barro",
+          "espantapajaros",
+          "catapulta_calabazas"
+        ],
+        "abilities": [
+          "humo_fogon"
+        ]
+      },
+      "provisional": true
+    },
+    {
+      "onComplete": "tarde_lluvia",
+      "unlock": {
+        "levels": [
+          "establo_noche"
+        ],
+        "defenses": [
+          "planta_cactus",
+          "aspersor",
+          "muro_batata",
+          "planta_chile"
+        ],
+        "abilities": [
+          "cosecha"
+        ]
+      },
+      "provisional": true
+    },
+    {
+      "onComplete": "establo_noche",
+      "unlock": {
+        "levels": [
+          "frente_nido"
+        ],
+        "defenses": [
+          "planta_cereza",
+          "planta_carnivora",
+          "gato_granero",
+          "ventilador_establo",
+          "muro_repollo",
+          "trampa_miel"
+        ],
+        "abilities": [
+          "perro_pastor"
+        ]
+      },
+      "provisional": true
+    },
+    {
+      "onComplete": "frente_nido",
+      "unlock": {
+        "levels": [],
+        "defenses": [
+          "planta_tomate_bomba",
+          "planta_patata_mina",
+          "planta_diente_leon",
+          "muro_yuca",
+          "planta_maiz",
+          "planta_flor_miel",
+          "panal_abejas"
+        ],
+        "abilities": [
+          "mano_abuela"
+        ]
+      },
+      "provisional": true
+    }
+  ],
+  "provisional": true
+}

@@ -1,0 +1,287 @@
+[
+  {
+    "id": "abeja",
+    "trajectory": "lane_homing",
+    "speed": 4,
+    "damage": 12,
+    "type": "sting",
+    "delivery": "frontal",
+    "canHitAir": true,
+    "maxLifetime": 6,
+    "color": "#f4c430",
+    "provisional": true
+  },
+  {
+    "id": "calabaza",
+    "trajectory": "parabolic",
+    "speed": 3,
+    "damage": 60,
+    "type": "blunt",
+    "delivery": "arc",
+    "aoe": {
+      "radius": 1,
+      "falloff": 0.5
+    },
+    "maxLifetime": 6,
+    "arcHeight": 1.5,
+    "color": "#e8751a",
+    "provisional": true
+  },
+  {
+    "id": "semilla",
+    "trajectory": "linear",
+    "speed": 5,
+    "damage": 10,
+    "type": "physical",
+    "delivery": "frontal",
+    "maxLifetime": 5,
+    "color": "#c9a227",
+    "provisional": true,
+    "visual": {
+      "atlas": "pl_proyectiles",
+      "frame": "frijol/vuelo/00",
+      "scale": 0.7,
+      "frames": [
+        "frijol/vuelo/00",
+        "frijol/vuelo/01",
+        "frijol/vuelo/02",
+        "frijol/vuelo/03"
+      ],
+      "fps": 12,
+      "impact": [
+        "frijol/impacto/00",
+        "frijol/impacto/01"
+      ]
+    }
+  },
+  {
+    "id": "guisante",
+    "trajectory": "linear",
+    "speed": 5,
+    "damage": 18,
+    "type": "physical",
+    "delivery": "frontal",
+    "maxLifetime": 5,
+    "color": "#7ed321",
+    "visual": {
+      "atlas": "pl_proyectiles",
+      "frame": "guisante/vuelo/00",
+      "scale": 0.7,
+      "frames": [
+        "guisante/vuelo/00",
+        "guisante/vuelo/01",
+        "guisante/vuelo/02",
+        "guisante/vuelo/03"
+      ],
+      "fps": 12,
+      "impact": [
+        "guisante/impacto/00",
+        "guisante/impacto/01"
+      ]
+    },
+    "provisional": true
+  },
+  {
+    "id": "bellota",
+    "trajectory": "linear",
+    "speed": 3.5,
+    "damage": 45,
+    "type": "blunt",
+    "delivery": "frontal",
+    "maxLifetime": 6,
+    "color": "#8b5a2b",
+    "visual": {
+      "atlas": "pl_proyectiles",
+      "frame": "bellota/vuelo/00",
+      "scale": 0.7,
+      "frames": [
+        "bellota/vuelo/00",
+        "bellota/vuelo/01",
+        "bellota/vuelo/02",
+        "bellota/vuelo/03"
+      ],
+      "fps": 12,
+      "impact": [
+        "bellota/impacto/00",
+        "bellota/impacto/01"
+      ]
+    },
+    "provisional": true
+  },
+  {
+    "id": "chile",
+    "trajectory": "linear",
+    "speed": 5,
+    "damage": 14,
+    "type": "fire",
+    "delivery": "frontal",
+    "onHit": [
+      {
+        "id": "burn",
+        "duration": 4
+      }
+    ],
+    "maxLifetime": 5,
+    "color": "#ff6a00",
+    "visual": {
+      "atlas": "pl_proyectiles",
+      "frame": "chile/vuelo/00",
+      "scale": 0.7,
+      "frames": [
+        "chile/vuelo/00",
+        "chile/vuelo/01",
+        "chile/vuelo/02",
+        "chile/vuelo/03"
+      ],
+      "fps": 12,
+      "impact": [
+        "chile/impacto/00",
+        "chile/impacto/01"
+      ]
+    },
+    "provisional": true
+  },
+  {
+    "id": "cereza",
+    "trajectory": "parabolic",
+    "speed": 3,
+    "damage": 35,
+    "type": "blunt",
+    "delivery": "arc",
+    "aoe": {
+      "radius": 1,
+      "falloff": 0.5
+    },
+    "arcHeight": 1.5,
+    "maxLifetime": 6,
+    "color": "#c2185b",
+    "visual": {
+      "atlas": "pl_proyectiles",
+      "frame": "cereza/vuelo/00",
+      "scale": 0.7,
+      "frames": [
+        "cereza/vuelo/00",
+        "cereza/vuelo/01",
+        "cereza/vuelo/02",
+        "cereza/vuelo/03"
+      ],
+      "fps": 12,
+      "impact": [
+        "cereza/impacto/00",
+        "cereza/impacto/01"
+      ]
+    },
+    "provisional": true
+  },
+  {
+    "id": "miel",
+    "trajectory": "linear",
+    "speed": 4,
+    "damage": 6,
+    "type": "physical",
+    "delivery": "frontal",
+    "onHit": [
+      {
+        "id": "slow",
+        "duration": 4,
+        "value": 0.5
+      }
+    ],
+    "maxLifetime": 5,
+    "color": "#f5a623",
+    "visual": {
+      "atlas": "pl_proyectiles",
+      "frame": "miel/vuelo/00",
+      "scale": 0.7,
+      "frames": [
+        "miel/vuelo/00",
+        "miel/vuelo/01",
+        "miel/vuelo/02",
+        "miel/vuelo/03"
+      ],
+      "fps": 12,
+      "impact": [
+        "miel/impacto/00",
+        "miel/impacto/01"
+      ]
+    },
+    "provisional": true
+  },
+  {
+    "id": "pua",
+    "trajectory": "linear",
+    "speed": 6,
+    "damage": 12,
+    "type": "sting",
+    "delivery": "frontal",
+    "maxLifetime": 4,
+    "color": "#8bb04a",
+    "visual": {
+      "atlas": "pl_proyectiles",
+      "frame": "pua/vuelo/00",
+      "scale": 0.7,
+      "frames": [
+        "pua/vuelo/00",
+        "pua/vuelo/01",
+        "pua/vuelo/02",
+        "pua/vuelo/03"
+      ],
+      "fps": 12,
+      "impact": [
+        "pua/impacto/00",
+        "pua/impacto/01"
+      ],
+      "rotate": true,
+      "artAngle": -90
+    },
+    "provisional": true
+  },
+  {
+    "id": "pua_alta",
+    "trajectory": "linear",
+    "speed": 6,
+    "damage": 14,
+    "type": "sting",
+    "delivery": "frontal",
+    "canHitAir": true,
+    "onlyAir": true,
+    "maxLifetime": 4,
+    "color": "#8bb04a",
+    "visual": {
+      "atlas": "pl_proyectiles",
+      "frame": "pua/vuelo/00",
+      "scale": 0.7,
+      "frames": [
+        "pua/vuelo/00",
+        "pua/vuelo/01",
+        "pua/vuelo/02",
+        "pua/vuelo/03"
+      ],
+      "fps": 12,
+      "impact": [
+        "pua/impacto/00",
+        "pua/impacto/01"
+      ],
+      "rotate": true,
+      "artAngle": -90,
+      "rise": 36,
+      "riseCells": 2
+    },
+    "provisional": true
+  },
+  {
+    "id": "acido",
+    "trajectory": "linear",
+    "speed": 4,
+    "damage": 15,
+    "type": "acid",
+    "delivery": "frontal",
+    "targetsDefenses": true,
+    "multipliersVsTags": {
+      "inflamable": 3
+    },
+    "maxLifetime": 3,
+    "color": "#9acd32",
+    "provisional": true
+  }
+]

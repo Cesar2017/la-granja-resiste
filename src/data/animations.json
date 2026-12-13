@@ -1,0 +1,3417 @@
+{
+  "characters": {
+    "ant_obrera": {
+      "atlas": "granja_base",
+      "frame": "ant/obrera",
+      "facing": "left",
+      "clips": {
+        "idle": {
+          "type": "procedural",
+          "preset": "breathe",
+          "params": {
+            "amp": 0.03,
+            "hz": 1
+          }
+        },
+        "walk": {
+          "type": "procedural",
+          "preset": "bob_tilt",
+          "params": {
+            "amp": 2.5,
+            "hz": 5,
+            "tilt": 3
+          },
+          "speedFollowsMovement": true
+        },
+        "lane_change": {
+          "type": "procedural",
+          "preset": "bob_tilt",
+          "params": {
+            "amp": 2.5,
+            "hz": 5,
+            "tilt": 8
+          },
+          "speedFollowsMovement": true
+        },
+        "attack": {
+          "type": "procedural",
+          "preset": "lunge",
+          "params": {
+            "dist": 6,
+            "squash": 0.9,
+            "hz": 2,
+            "dir": -1
+          }
+        },
+        "stunned": {
+          "type": "procedural",
+          "preset": "bob_tilt",
+          "params": {
+            "amp": 0,
+            "hz": 1,
+            "tilt": 8
+          }
+        },
+        "stuck": {
+          "type": "procedural",
+          "preset": "shake",
+          "params": {
+            "amp": 1,
+            "hz": 14
+          }
+        },
+        "die": {
+          "type": "procedural",
+          "preset": "topple",
+          "params": {
+            "dur": 0.5,
+            "angle": 90,
+            "fadeStart": 0.6
+          }
+        },
+        "walk_frames": {
+          "type": "frames",
+          "atlas": "ants_walk",
+          "frames": {
+            "prefix": "antwalk/obrera/",
+            "start": 0,
+            "end": 5,
+            "zeroPad": 2
+          },
+          "fps": 10,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "walk_fiero": {
+          "type": "frames",
+          "atlas": "ants_walk_fiero",
+          "frames": {
+            "prefix": "antwalkfiero/obrera/",
+            "start": 0,
+            "end": 5,
+            "zeroPad": 2
+          },
+          "fps": 10,
+          "repeat": -1,
+          "yoyo": false
+        }
+      },
+      "fallback": "idle"
+    },
+    "ant_soldado": {
+      "atlas": "granja_base",
+      "frame": "ant/soldado",
+      "facing": "left",
+      "clips": {
+        "idle": {
+          "type": "procedural",
+          "preset": "breathe",
+          "params": {
+            "amp": 0.03,
+            "hz": 1
+          }
+        },
+        "walk": {
+          "type": "procedural",
+          "preset": "bob_tilt",
+          "params": {
+            "amp": 2.5,
+            "hz": 5,
+            "tilt": 3
+          },
+          "speedFollowsMovement": true
+        },
+        "lane_change": {
+          "type": "procedural",
+          "preset": "bob_tilt",
+          "params": {
+            "amp": 2.5,
+            "hz": 5,
+            "tilt": 8
+          },
+          "speedFollowsMovement": true
+        },
+        "attack": {
+          "type": "procedural",
+          "preset": "lunge",
+          "params": {
+            "dist": 6,
+            "squash": 0.9,
+            "hz": 2,
+            "dir": -1
+          }
+        },
+        "stunned": {
+          "type": "procedural",
+          "preset": "bob_tilt",
+          "params": {
+            "amp": 0,
+            "hz": 1,
+            "tilt": 8
+          }
+        },
+        "stuck": {
+          "type": "procedural",
+          "preset": "shake",
+          "params": {
+            "amp": 1,
+            "hz": 14
+          }
+        },
+        "die": {
+          "type": "procedural",
+          "preset": "topple",
+          "params": {
+            "dur": 0.5,
+            "angle": 90,
+            "fadeStart": 0.6
+          }
+        },
+        "walk_frames": {
+          "type": "frames",
+          "atlas": "ants_walk",
+          "frames": {
+            "prefix": "antwalk/soldado/",
+            "start": 0,
+            "end": 5,
+            "zeroPad": 2
+          },
+          "fps": 10,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "walk_fiero": {
+          "type": "frames",
+          "atlas": "ants_walk_fiero",
+          "frames": {
+            "prefix": "antwalkfiero/soldado/",
+            "start": 0,
+            "end": 5,
+            "zeroPad": 2
+          },
+          "fps": 10,
+          "repeat": -1,
+          "yoyo": false
+        }
+      },
+      "fallback": "idle"
+    },
+    "ant_cortadora": {
+      "atlas": "granja_base",
+      "frame": "ant/cortadora",
+      "facing": "left",
+      "clips": {
+        "idle": {
+          "type": "procedural",
+          "preset": "breathe",
+          "params": {
+            "amp": 0.03,
+            "hz": 1
+          }
+        },
+        "walk": {
+          "type": "procedural",
+          "preset": "bob_tilt",
+          "params": {
+            "amp": 2.5,
+            "hz": 5,
+            "tilt": 3
+          },
+          "speedFollowsMovement": true
+        },
+        "lane_change": {
+          "type": "procedural",
+          "preset": "bob_tilt",
+          "params": {
+            "amp": 2.5,
+            "hz": 5,
+            "tilt": 8
+          },
+          "speedFollowsMovement": true
+        },
+        "attack": {
+          "type": "procedural",
+          "preset": "lunge",
+          "params": {
+            "dist": 6,
+            "squash": 0.9,
+            "hz": 2,
+            "dir": -1
+          }
+        },
+        "stunned": {
+          "type": "procedural",
+          "preset": "bob_tilt",
+          "params": {
+            "amp": 0,
+            "hz": 1,
+            "tilt": 8
+          }
+        },
+        "stuck": {
+          "type": "procedural",
+          "preset": "shake",
+          "params": {
+            "amp": 1,
+            "hz": 14
+          }
+        },
+        "die": {
+          "type": "procedural",
+          "preset": "topple",
+          "params": {
+            "dur": 0.5,
+            "angle": 90,
+            "fadeStart": 0.6
+          }
+        },
+        "walk_frames": {
+          "type": "frames",
+          "atlas": "ants_walk",
+          "frames": {
+            "prefix": "antwalk/cortadora/",
+            "start": 0,
+            "end": 5,
+            "zeroPad": 2
+          },
+          "fps": 10,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "walk_fiero": {
+          "type": "frames",
+          "atlas": "ants_walk_fiero",
+          "frames": {
+            "prefix": "antwalkfiero/cortadora/",
+            "start": 0,
+            "end": 5,
+            "zeroPad": 2
+          },
+          "fps": 10,
+          "repeat": -1,
+          "yoyo": false
+        }
+      },
+      "fallback": "idle"
+    },
+    "ant_alada": {
+      "atlas": "granja_base",
+      "frame": "ant/alada",
+      "facing": "left",
+      "clips": {
+        "idle": {
+          "type": "procedural",
+          "preset": "breathe",
+          "params": {
+            "amp": 0.03,
+            "hz": 1
+          }
+        },
+        "walk": {
+          "type": "procedural",
+          "preset": "bob_tilt",
+          "params": {
+            "amp": 2.5,
+            "hz": 5,
+            "tilt": 3
+          },
+          "speedFollowsMovement": true
+        },
+        "lane_change": {
+          "type": "procedural",
+          "preset": "bob_tilt",
+          "params": {
+            "amp": 2.5,
+            "hz": 5,
+            "tilt": 8
+          },
+          "speedFollowsMovement": true
+        },
+        "attack": {
+          "type": "procedural",
+          "preset": "lunge",
+          "params": {
+            "dist": 6,
+            "squash": 0.9,
+            "hz": 2,
+            "dir": -1
+          }
+        },
+        "stunned": {
+          "type": "procedural",
+          "preset": "bob_tilt",
+          "params": {
+            "amp": 0,
+            "hz": 1,
+            "tilt": 8
+          }
+        },
+        "stuck": {
+          "type": "procedural",
+          "preset": "shake",
+          "params": {
+            "amp": 1,
+            "hz": 14
+          }
+        },
+        "die": {
+          "type": "procedural",
+          "preset": "topple",
+          "params": {
+            "dur": 0.5,
+            "angle": 90,
+            "fadeStart": 0.6
+          }
+        },
+        "fly": {
+          "type": "procedural",
+          "preset": "float",
+          "params": {
+            "lift": 18,
+            "amp": 3,
+            "hz": 1.2,
+            "tilt": 2
+          }
+        },
+        "walk_frames": {
+          "type": "frames",
+          "atlas": "ants_walk",
+          "frames": {
+            "prefix": "antwalk/alada/",
+            "start": 0,
+            "end": 5,
+            "zeroPad": 2
+          },
+          "fps": 10,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "walk_fiero": {
+          "type": "frames",
+          "atlas": "ants_walk_fiero",
+          "frames": {
+            "prefix": "antwalkfiero/alada/",
+            "start": 0,
+            "end": 5,
+            "zeroPad": 2
+          },
+          "fps": 10,
+          "repeat": -1,
+          "yoyo": false
+        }
+      },
+      "fallback": "idle"
+    },
+    "ant_excavadora": {
+      "atlas": "granja_base",
+      "frame": "ant/excavadora",
+      "facing": "left",
+      "clips": {
+        "idle": {
+          "type": "procedural",
+          "preset": "breathe",
+          "params": {
+            "amp": 0.03,
+            "hz": 1
+          }
+        },
+        "walk": {
+          "type": "procedural",
+          "preset": "bob_tilt",
+          "params": {
+            "amp": 2.5,
+            "hz": 5,
+            "tilt": 3
+          },
+          "speedFollowsMovement": true
+        },
+        "lane_change": {
+          "type": "procedural",
+          "preset": "bob_tilt",
+          "params": {
+            "amp": 2.5,
+            "hz": 5,
+            "tilt": 8
+          },
+          "speedFollowsMovement": true
+        },
+        "attack": {
+          "type": "procedural",
+          "preset": "lunge",
+          "params": {
+            "dist": 6,
+            "squash": 0.9,
+            "hz": 2,
+            "dir": -1
+          }
+        },
+        "stunned": {
+          "type": "procedural",
+          "preset": "bob_tilt",
+          "params": {
+            "amp": 0,
+            "hz": 1,
+            "tilt": 8
+          }
+        },
+        "stuck": {
+          "type": "procedural",
+          "preset": "shake",
+          "params": {
+            "amp": 1,
+            "hz": 14
+          }
+        },
+        "die": {
+          "type": "procedural",
+          "preset": "topple",
+          "params": {
+            "dur": 0.5,
+            "angle": 90,
+            "fadeStart": 0.6
+          }
+        },
+        "walk_frames": {
+          "type": "frames",
+          "atlas": "ants_walk",
+          "frames": {
+            "prefix": "antwalk/excavadora/",
+            "start": 0,
+            "end": 5,
+            "zeroPad": 2
+          },
+          "fps": 10,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "walk_fiero": {
+          "type": "frames",
+          "atlas": "ants_walk_fiero",
+          "frames": {
+            "prefix": "antwalkfiero/excavadora/",
+            "start": 0,
+            "end": 5,
+            "zeroPad": 2
+          },
+          "fps": 10,
+          "repeat": -1,
+          "yoyo": false
+        }
+      },
+      "fallback": "idle"
+    },
+    "ant_acida": {
+      "atlas": "granja_base",
+      "frame": "ant/acida",
+      "facing": "left",
+      "clips": {
+        "idle": {
+          "type": "procedural",
+          "preset": "breathe",
+          "params": {
+            "amp": 0.03,
+            "hz": 1
+          }
+        },
+        "walk": {
+          "type": "procedural",
+          "preset": "bob_tilt",
+          "params": {
+            "amp": 2.5,
+            "hz": 5,
+            "tilt": 3
+          },
+          "speedFollowsMovement": true
+        },
+        "lane_change": {
+          "type": "procedural",
+          "preset": "bob_tilt",
+          "params": {
+            "amp": 2.5,
+            "hz": 5,
+            "tilt": 8
+          },
+          "speedFollowsMovement": true
+        },
+        "attack": {
+          "type": "procedural",
+          "preset": "lunge",
+          "params": {
+            "dist": 6,
+            "squash": 0.9,
+            "hz": 2,
+            "dir": -1
+          }
+        },
+        "stunned": {
+          "type": "procedural",
+          "preset": "bob_tilt",
+          "params": {
+            "amp": 0,
+            "hz": 1,
+            "tilt": 8
+          }
+        },
+        "stuck": {
+          "type": "procedural",
+          "preset": "shake",
+          "params": {
+            "amp": 1,
+            "hz": 14
+          }
+        },
+        "die": {
+          "type": "procedural",
+          "preset": "topple",
+          "params": {
+            "dur": 0.5,
+            "angle": 90,
+            "fadeStart": 0.6
+          }
+        },
+        "walk_frames": {
+          "type": "frames",
+          "atlas": "ants_walk",
+          "frames": {
+            "prefix": "antwalk/acida/",
+            "start": 0,
+            "end": 5,
+            "zeroPad": 2
+          },
+          "fps": 10,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "walk_fiero": {
+          "type": "frames",
+          "atlas": "ants_walk_fiero",
+          "frames": {
+            "prefix": "antwalkfiero/acida/",
+            "start": 0,
+            "end": 5,
+            "zeroPad": 2
+          },
+          "fps": 10,
+          "repeat": -1,
+          "yoyo": false
+        }
+      },
+      "fallback": "idle"
+    },
+    "ant_puente": {
+      "atlas": "granja_base",
+      "frame": "ant/puente",
+      "facing": "left",
+      "clips": {
+        "idle": {
+          "type": "procedural",
+          "preset": "breathe",
+          "params": {
+            "amp": 0.03,
+            "hz": 1
+          }
+        },
+        "walk": {
+          "type": "procedural",
+          "preset": "bob_tilt",
+          "params": {
+            "amp": 2.5,
+            "hz": 5,
+            "tilt": 3
+          },
+          "speedFollowsMovement": true
+        },
+        "lane_change": {
+          "type": "procedural",
+          "preset": "bob_tilt",
+          "params": {
+            "amp": 2.5,
+            "hz": 5,
+            "tilt": 8
+          },
+          "speedFollowsMovement": true
+        },
+        "attack": {
+          "type": "procedural",
+          "preset": "lunge",
+          "params": {
+            "dist": 6,
+            "squash": 0.9,
+            "hz": 2,
+            "dir": -1
+          }
+        },
+        "stunned": {
+          "type": "procedural",
+          "preset": "bob_tilt",
+          "params": {
+            "amp": 0,
+            "hz": 1,
+            "tilt": 8
+          }
+        },
+        "stuck": {
+          "type": "procedural",
+          "preset": "shake",
+          "params": {
+            "amp": 1,
+            "hz": 14
+          }
+        },
+        "die": {
+          "type": "procedural",
+          "preset": "topple",
+          "params": {
+            "dur": 0.5,
+            "angle": 90,
+            "fadeStart": 0.6
+          }
+        }
+      },
+      "fallback": "idle"
+    },
+    "ant_ladrona": {
+      "atlas": "granja_base",
+      "frame": "ant/ladrona",
+      "facing": "left",
+      "clips": {
+        "idle": {
+          "type": "procedural",
+          "preset": "breathe",
+          "params": {
+            "amp": 0.03,
+            "hz": 1
+          }
+        },
+        "walk": {
+          "type": "procedural",
+          "preset": "bob_tilt",
+          "params": {
+            "amp": 2.5,
+            "hz": 5,
+            "tilt": 3
+          },
+          "speedFollowsMovement": true
+        },
+        "lane_change": {
+          "type": "procedural",
+          "preset": "bob_tilt",
+          "params": {
+            "amp": 2.5,
+            "hz": 5,
+            "tilt": 8
+          },
+          "speedFollowsMovement": true
+        },
+        "attack": {
+          "type": "procedural",
+          "preset": "lunge",
+          "params": {
+            "dist": 6,
+            "squash": 0.9,
+            "hz": 2,
+            "dir": -1
+          }
+        },
+        "stunned": {
+          "type": "procedural",
+          "preset": "bob_tilt",
+          "params": {
+            "amp": 0,
+            "hz": 1,
+            "tilt": 8
+          }
+        },
+        "stuck": {
+          "type": "procedural",
+          "preset": "shake",
+          "params": {
+            "amp": 1,
+            "hz": 14
+          }
+        },
+        "die": {
+          "type": "procedural",
+          "preset": "topple",
+          "params": {
+            "dur": 0.5,
+            "angle": 90,
+            "fadeStart": 0.6
+          }
+        },
+        "flee": {
+          "type": "procedural",
+          "preset": "bob_tilt",
+          "params": {
+            "amp": 3,
+            "hz": 8,
+            "tilt": 4
+          },
+          "speedFollowsMovement": true
+        },
+        "walk_frames": {
+          "type": "frames",
+          "atlas": "ants_walk",
+          "frames": {
+            "prefix": "antwalk/ladrona/",
+            "start": 0,
+            "end": 5,
+            "zeroPad": 2
+          },
+          "fps": 10,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "walk_fiero": {
+          "type": "frames",
+          "atlas": "ants_walk_fiero",
+          "frames": {
+            "prefix": "antwalkfiero/ladrona/",
+            "start": 0,
+            "end": 5,
+            "zeroPad": 2
+          },
+          "fps": 10,
+          "repeat": -1,
+          "yoyo": false
+        }
+      },
+      "fallback": "idle"
+    },
+    "ant_reina": {
+      "atlas": "granja_base",
+      "frame": "ant/reina",
+      "facing": "left",
+      "clips": {
+        "idle": {
+          "type": "procedural",
+          "preset": "breathe",
+          "params": {
+            "amp": 0.03,
+            "hz": 1
+          }
+        },
+        "walk": {
+          "type": "procedural",
+          "preset": "bob_tilt",
+          "params": {
+            "amp": 2.5,
+            "hz": 5,
+            "tilt": 3
+          },
+          "speedFollowsMovement": true
+        },
+        "lane_change": {
+          "type": "procedural",
+          "preset": "bob_tilt",
+          "params": {
+            "amp": 2.5,
+            "hz": 5,
+            "tilt": 8
+          },
+          "speedFollowsMovement": true
+        },
+        "attack": {
+          "type": "procedural",
+          "preset": "lunge",
+          "params": {
+            "dist": 6,
+            "squash": 0.9,
+            "hz": 2,
+            "dir": -1
+          }
+        },
+        "stunned": {
+          "type": "procedural",
+          "preset": "bob_tilt",
+          "params": {
+            "amp": 0,
+            "hz": 1,
+            "tilt": 8
+          }
+        },
+        "stuck": {
+          "type": "procedural",
+          "preset": "shake",
+          "params": {
+            "amp": 1,
+            "hz": 14
+          }
+        },
+        "die": {
+          "type": "procedural",
+          "preset": "topple",
+          "params": {
+            "dur": 0.5,
+            "angle": 90,
+            "fadeStart": 0.6
+          }
+        },
+        "walk_frames": {
+          "type": "frames",
+          "atlas": "ants_walk",
+          "frames": {
+            "prefix": "antwalk/reina/",
+            "start": 0,
+            "end": 5,
+            "zeroPad": 2
+          },
+          "fps": 10,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "walk_fiero": {
+          "type": "frames",
+          "atlas": "ants_walk_fiero",
+          "frames": {
+            "prefix": "antwalkfiero/reina/",
+            "start": 0,
+            "end": 5,
+            "zeroPad": 2
+          },
+          "fps": 10,
+          "repeat": -1,
+          "yoyo": false
+        }
+      },
+      "fallback": "idle"
+    },
+    "obj_molino_viento": {
+      "atlas": "granja_base",
+      "frame": "obj/molino_viento",
+      "facing": "right",
+      "clips": {
+        "idle": {
+          "type": "procedural",
+          "preset": "breathe",
+          "params": {
+            "amp": 0.02,
+            "hz": 0.5
+          }
+        }
+      },
+      "fallback": "idle"
+    },
+    "obj_fardo_paja": {
+      "atlas": "granja_base",
+      "frame": "obj/fardo_paja",
+      "facing": "right",
+      "clips": {
+        "idle": {
+          "type": "procedural",
+          "preset": "breathe",
+          "params": {
+            "amp": 0.01,
+            "hz": 0.4
+          }
+        }
+      },
+      "fallback": "idle"
+    },
+    "obj_espantapajaros": {
+      "atlas": "granja_base",
+      "frame": "obj/espantapajaros",
+      "facing": "right",
+      "clips": {
+        "idle": {
+          "type": "procedural",
+          "preset": "bob_tilt",
+          "params": {
+            "amp": 0,
+            "hz": 0.6,
+            "tilt": 2
+          }
+        }
+      },
+      "fallback": "idle"
+    },
+    "obj_gallina": {
+      "atlas": "granja_base",
+      "frame": "obj/gallina",
+      "facing": "right",
+      "clips": {
+        "idle": {
+          "type": "procedural",
+          "preset": "peck",
+          "params": {
+            "tilt": 15,
+            "hz": 1.5,
+            "dir": 1
+          }
+        }
+      },
+      "fallback": "idle"
+    },
+    "obj_panal_abejas": {
+      "atlas": "granja_base",
+      "frame": "obj/panal_abejas",
+      "facing": "right",
+      "clips": {
+        "idle": {
+          "type": "procedural",
+          "preset": "breathe",
+          "params": {
+            "amp": 0.015,
+            "hz": 1.2
+          }
+        }
+      },
+      "fallback": "idle"
+    },
+    "obj_aspersor": {
+      "atlas": "granja_base",
+      "frame": "obj/aspersor",
+      "facing": "right",
+      "clips": {
+        "idle": {
+          "type": "procedural",
+          "preset": "pulse",
+          "params": {
+            "amp": 0.05,
+            "hz": 1
+          }
+        }
+      },
+      "fallback": "idle"
+    },
+    "obj_charco_barro": {
+      "atlas": "granja_base",
+      "frame": "obj/charco_barro",
+      "facing": "right",
+      "clips": {
+        "idle": {
+          "type": "procedural",
+          "preset": "breathe",
+          "params": {
+            "amp": 0.02,
+            "hz": 0.6
+          }
+        }
+      },
+      "fallback": "idle"
+    },
+    "obj_trampa_miel": {
+      "atlas": "granja_base",
+      "frame": "obj/trampa_miel",
+      "facing": "right",
+      "clips": {
+        "idle": {
+          "type": "procedural",
+          "preset": "breathe",
+          "params": {
+            "amp": 0.015,
+            "hz": 0.5
+          }
+        }
+      },
+      "fallback": "idle"
+    },
+    "obj_catapulta_calabazas": {
+      "atlas": "granja_base",
+      "frame": "obj/catapulta_calabazas",
+      "facing": "right",
+      "clips": {
+        "idle": {
+          "type": "procedural",
+          "preset": "breathe",
+          "params": {
+            "amp": 0.01,
+            "hz": 0.5
+          }
+        },
+        "fire": {
+          "type": "procedural",
+          "preset": "recoil",
+          "params": {
+            "dist": 8,
+            "dur": 0.25,
+            "dir": 1
+          }
+        }
+      },
+      "fallback": "idle"
+    },
+    "obj_linea_tiza": {
+      "atlas": "granja_base",
+      "frame": "obj/linea_tiza",
+      "facing": "right",
+      "clips": {
+        "idle": {
+          "type": "procedural",
+          "preset": "breathe",
+          "params": {
+            "amp": 0,
+            "hz": 1
+          }
+        }
+      },
+      "fallback": "idle"
+    },
+    "obj_gato_granero": {
+      "atlas": "granja_base",
+      "frame": "obj/gato_granero",
+      "facing": "right",
+      "clips": {
+        "idle": {
+          "type": "procedural",
+          "preset": "breathe",
+          "params": {
+            "amp": 0.03,
+            "hz": 0.8
+          }
+        },
+        "attack": {
+          "type": "procedural",
+          "preset": "lunge",
+          "params": {
+            "dist": 8,
+            "squash": 0.92,
+            "hz": 2,
+            "dir": 1
+          }
+        }
+      },
+      "fallback": "idle"
+    },
+    "obj_ventilador_establo": {
+      "atlas": "granja_base",
+      "frame": "obj/ventilador_establo",
+      "facing": "right",
+      "clips": {
+        "idle": {
+          "type": "procedural",
+          "preset": "shake",
+          "params": {
+            "amp": 0.6,
+            "hz": 20
+          }
+        }
+      },
+      "fallback": "idle"
+    },
+    "obj_planta_trigo": {
+      "atlas": "pl_trigo",
+      "frame": "reposo/00",
+      "facing": "right",
+      "boardScale": 0.45,
+      "wear": [],
+      "clips": {
+        "idle": {
+          "type": "frames",
+          "frames": [
+            "reposo/00",
+            "reposo/01",
+            "reposo/02",
+            "reposo/03",
+            "reposo/04",
+            "reposo/05",
+            "reposo/06",
+            "reposo/07",
+            "reposo/08",
+            "reposo/09",
+            "reposo/10",
+            "reposo/11"
+          ],
+          "fps": 6,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "produce": {
+          "type": "frames",
+          "frames": [
+            "producir/00",
+            "producir/01",
+            "producir/02",
+            "producir/03",
+            "producir/04",
+            "producir/05"
+          ],
+          "fps": 9,
+          "repeat": 0,
+          "yoyo": false
+        }
+      },
+      "fallback": "idle"
+    },
+    "obj_planta_maiz": {
+      "atlas": "pl_maiz",
+      "frame": "reposo/00",
+      "facing": "right",
+      "boardScale": 0.45,
+      "wear": [],
+      "clips": {
+        "idle": {
+          "type": "frames",
+          "frames": [
+            "reposo/00",
+            "reposo/01",
+            "reposo/02",
+            "reposo/03",
+            "reposo/04",
+            "reposo/05",
+            "reposo/06",
+            "reposo/07",
+            "reposo/08",
+            "reposo/09",
+            "reposo/10",
+            "reposo/11"
+          ],
+          "fps": 6,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "produce": {
+          "type": "frames",
+          "frames": [
+            "producir/00",
+            "producir/01",
+            "producir/02",
+            "producir/03",
+            "producir/04",
+            "producir/05"
+          ],
+          "fps": 9,
+          "repeat": 0,
+          "yoyo": false
+        }
+      },
+      "fallback": "idle"
+    },
+    "obj_planta_frijol": {
+      "atlas": "pl_frijol",
+      "frame": "reposo/00",
+      "facing": "right",
+      "boardScale": 0.45,
+      "wear": [
+        {
+          "below": 0.66,
+          "state": "wear1"
+        },
+        {
+          "below": 0.33,
+          "state": "wear2"
+        }
+      ],
+      "clips": {
+        "idle": {
+          "type": "frames",
+          "frames": [
+            "reposo/00",
+            "reposo/01",
+            "reposo/02",
+            "reposo/03",
+            "reposo/04",
+            "reposo/05"
+          ],
+          "fps": 5,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "shoot": {
+          "type": "frames",
+          "frames": [
+            "ataque/00",
+            "ataque/01",
+            "ataque/02",
+            "ataque/03",
+            "ataque/04",
+            "ataque/05"
+          ],
+          "fps": 14,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "idle_d": {
+          "type": "frames",
+          "frames": [
+            "reposo_d/00",
+            "reposo_d/01",
+            "reposo_d/02",
+            "reposo_d/03",
+            "reposo_d/04",
+            "reposo_d/05"
+          ],
+          "fps": 5,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "shoot_d": {
+          "type": "frames",
+          "frames": [
+            "ataque_d/00",
+            "ataque_d/01",
+            "ataque_d/02",
+            "ataque_d/03",
+            "ataque_d/04",
+            "ataque_d/05"
+          ],
+          "fps": 14,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "idle_m": {
+          "type": "frames",
+          "frames": [
+            "reposo_m/00",
+            "reposo_m/01",
+            "reposo_m/02",
+            "reposo_m/03",
+            "reposo_m/04",
+            "reposo_m/05"
+          ],
+          "fps": 4,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "shoot_m": {
+          "type": "frames",
+          "frames": [
+            "ataque_m/00",
+            "ataque_m/01",
+            "ataque_m/02",
+            "ataque_m/03",
+            "ataque_m/04",
+            "ataque_m/05"
+          ],
+          "fps": 14,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "remains": {
+          "type": "frames",
+          "frames": [
+            "derrota/00",
+            "derrota/01",
+            "derrota/02",
+            "derrota/03",
+            "derrota/04",
+            "derrota/05"
+          ],
+          "fps": 6,
+          "repeat": 0,
+          "yoyo": false
+        }
+      },
+      "fallback": "idle"
+    },
+    "obj_planta_cebada": {
+      "atlas": "pl_cebada",
+      "frame": "reposo/00",
+      "facing": "right",
+      "boardScale": 0.45,
+      "wear": [],
+      "clips": {
+        "idle": {
+          "type": "frames",
+          "frames": [
+            "reposo/00",
+            "reposo/01",
+            "reposo/02",
+            "reposo/03",
+            "reposo/04",
+            "reposo/05",
+            "reposo/06",
+            "reposo/07",
+            "reposo/08",
+            "reposo/09",
+            "reposo/10",
+            "reposo/11"
+          ],
+          "fps": 6,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "produce": {
+          "type": "frames",
+          "frames": [
+            "producir/00",
+            "producir/01",
+            "producir/02",
+            "producir/03",
+            "producir/04",
+            "producir/05"
+          ],
+          "fps": 9,
+          "repeat": 0,
+          "yoyo": false
+        }
+      },
+      "fallback": "idle"
+    },
+    "obj_planta_margarita": {
+      "atlas": "pl_margarita",
+      "frame": "reposo/00",
+      "facing": "right",
+      "boardScale": 0.45,
+      "wear": [],
+      "clips": {
+        "idle": {
+          "type": "frames",
+          "frames": [
+            "reposo/00",
+            "reposo/01",
+            "reposo/02",
+            "reposo/03",
+            "reposo/04",
+            "reposo/05",
+            "reposo/06",
+            "reposo/07",
+            "reposo/08",
+            "reposo/09",
+            "reposo/10",
+            "reposo/11"
+          ],
+          "fps": 6,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "produce": {
+          "type": "frames",
+          "frames": [
+            "producir/00",
+            "producir/01",
+            "producir/02",
+            "producir/03",
+            "producir/04",
+            "producir/05"
+          ],
+          "fps": 9,
+          "repeat": 0,
+          "yoyo": false
+        }
+      },
+      "fallback": "idle"
+    },
+    "fx_semilla": {
+      "atlas": "pl_proyectiles",
+      "frame": "semilla/vuelo/00",
+      "facing": "right",
+      "clips": {
+        "fly": {
+          "type": "frames",
+          "frames": [
+            "semilla/vuelo/00",
+            "semilla/vuelo/01",
+            "semilla/vuelo/02",
+            "semilla/vuelo/03"
+          ],
+          "fps": 12,
+          "repeat": -1,
+          "yoyo": false
+        }
+      },
+      "fallback": "fly"
+    },
+    "obj_planta_guisante": {
+      "atlas": "pl_guisante",
+      "frame": "reposo/00",
+      "facing": "right",
+      "boardScale": 0.45,
+      "wear": [
+        {
+          "below": 0.66,
+          "state": "wear1"
+        },
+        {
+          "below": 0.33,
+          "state": "wear2"
+        }
+      ],
+      "clips": {
+        "idle": {
+          "type": "frames",
+          "frames": [
+            "reposo/00",
+            "reposo/01",
+            "reposo/02",
+            "reposo/03",
+            "reposo/04",
+            "reposo/05"
+          ],
+          "fps": 5,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "shoot": {
+          "type": "frames",
+          "frames": [
+            "ataque/00",
+            "ataque/01",
+            "ataque/02",
+            "ataque/03",
+            "ataque/04",
+            "ataque/05"
+          ],
+          "fps": 14,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "idle_d": {
+          "type": "frames",
+          "frames": [
+            "reposo_d/00",
+            "reposo_d/01",
+            "reposo_d/02",
+            "reposo_d/03",
+            "reposo_d/04",
+            "reposo_d/05"
+          ],
+          "fps": 5,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "shoot_d": {
+          "type": "frames",
+          "frames": [
+            "ataque_d/00",
+            "ataque_d/01",
+            "ataque_d/02",
+            "ataque_d/03",
+            "ataque_d/04",
+            "ataque_d/05"
+          ],
+          "fps": 14,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "idle_m": {
+          "type": "frames",
+          "frames": [
+            "reposo_m/00",
+            "reposo_m/01",
+            "reposo_m/02",
+            "reposo_m/03",
+            "reposo_m/04",
+            "reposo_m/05"
+          ],
+          "fps": 4,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "shoot_m": {
+          "type": "frames",
+          "frames": [
+            "ataque_m/00",
+            "ataque_m/01",
+            "ataque_m/02",
+            "ataque_m/03",
+            "ataque_m/04",
+            "ataque_m/05"
+          ],
+          "fps": 14,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "remains": {
+          "type": "frames",
+          "frames": [
+            "derrota/00",
+            "derrota/01",
+            "derrota/02",
+            "derrota/03",
+            "derrota/04",
+            "derrota/05"
+          ],
+          "fps": 6,
+          "repeat": 0,
+          "yoyo": false
+        }
+      },
+      "fallback": "idle"
+    },
+    "obj_planta_bellota": {
+      "atlas": "pl_bellota",
+      "frame": "reposo/00",
+      "facing": "right",
+      "boardScale": 0.45,
+      "wear": [
+        {
+          "below": 0.66,
+          "state": "wear1"
+        },
+        {
+          "below": 0.33,
+          "state": "wear2"
+        }
+      ],
+      "clips": {
+        "idle": {
+          "type": "frames",
+          "frames": [
+            "reposo/00",
+            "reposo/01",
+            "reposo/02",
+            "reposo/03",
+            "reposo/04",
+            "reposo/05"
+          ],
+          "fps": 5,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "shoot": {
+          "type": "frames",
+          "frames": [
+            "ataque/00",
+            "ataque/01",
+            "ataque/02",
+            "ataque/03",
+            "ataque/04",
+            "ataque/05"
+          ],
+          "fps": 14,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "idle_d": {
+          "type": "frames",
+          "frames": [
+            "reposo_d/00",
+            "reposo_d/01",
+            "reposo_d/02",
+            "reposo_d/03",
+            "reposo_d/04",
+            "reposo_d/05"
+          ],
+          "fps": 5,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "shoot_d": {
+          "type": "frames",
+          "frames": [
+            "ataque_d/00",
+            "ataque_d/01",
+            "ataque_d/02",
+            "ataque_d/03",
+            "ataque_d/04",
+            "ataque_d/05"
+          ],
+          "fps": 14,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "idle_m": {
+          "type": "frames",
+          "frames": [
+            "reposo_m/00",
+            "reposo_m/01",
+            "reposo_m/02",
+            "reposo_m/03",
+            "reposo_m/04",
+            "reposo_m/05"
+          ],
+          "fps": 4,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "shoot_m": {
+          "type": "frames",
+          "frames": [
+            "ataque_m/00",
+            "ataque_m/01",
+            "ataque_m/02",
+            "ataque_m/03",
+            "ataque_m/04",
+            "ataque_m/05"
+          ],
+          "fps": 14,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "remains": {
+          "type": "frames",
+          "frames": [
+            "derrota/00",
+            "derrota/01",
+            "derrota/02",
+            "derrota/03",
+            "derrota/04",
+            "derrota/05"
+          ],
+          "fps": 6,
+          "repeat": 0,
+          "yoyo": false
+        }
+      },
+      "fallback": "idle"
+    },
+    "obj_planta_chile": {
+      "atlas": "pl_chile",
+      "frame": "reposo/00",
+      "facing": "right",
+      "boardScale": 0.45,
+      "wear": [
+        {
+          "below": 0.66,
+          "state": "wear1"
+        },
+        {
+          "below": 0.33,
+          "state": "wear2"
+        }
+      ],
+      "clips": {
+        "idle": {
+          "type": "frames",
+          "frames": [
+            "reposo/00",
+            "reposo/01",
+            "reposo/02",
+            "reposo/03",
+            "reposo/04",
+            "reposo/05"
+          ],
+          "fps": 5,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "shoot": {
+          "type": "frames",
+          "frames": [
+            "ataque/00",
+            "ataque/01",
+            "ataque/02",
+            "ataque/03",
+            "ataque/04",
+            "ataque/05"
+          ],
+          "fps": 14,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "idle_d": {
+          "type": "frames",
+          "frames": [
+            "reposo_d/00",
+            "reposo_d/01",
+            "reposo_d/02",
+            "reposo_d/03",
+            "reposo_d/04",
+            "reposo_d/05"
+          ],
+          "fps": 5,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "shoot_d": {
+          "type": "frames",
+          "frames": [
+            "ataque_d/00",
+            "ataque_d/01",
+            "ataque_d/02",
+            "ataque_d/03",
+            "ataque_d/04",
+            "ataque_d/05"
+          ],
+          "fps": 14,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "idle_m": {
+          "type": "frames",
+          "frames": [
+            "reposo_m/00",
+            "reposo_m/01",
+            "reposo_m/02",
+            "reposo_m/03",
+            "reposo_m/04",
+            "reposo_m/05"
+          ],
+          "fps": 4,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "shoot_m": {
+          "type": "frames",
+          "frames": [
+            "ataque_m/00",
+            "ataque_m/01",
+            "ataque_m/02",
+            "ataque_m/03",
+            "ataque_m/04",
+            "ataque_m/05"
+          ],
+          "fps": 14,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "remains": {
+          "type": "frames",
+          "frames": [
+            "derrota/00",
+            "derrota/01",
+            "derrota/02",
+            "derrota/03",
+            "derrota/04",
+            "derrota/05"
+          ],
+          "fps": 6,
+          "repeat": 0,
+          "yoyo": false
+        }
+      },
+      "fallback": "idle"
+    },
+    "obj_planta_cereza": {
+      "atlas": "pl_cereza",
+      "frame": "reposo/00",
+      "facing": "right",
+      "boardScale": 0.45,
+      "wear": [
+        {
+          "below": 0.66,
+          "state": "wear1"
+        },
+        {
+          "below": 0.33,
+          "state": "wear2"
+        }
+      ],
+      "clips": {
+        "idle": {
+          "type": "frames",
+          "frames": [
+            "reposo/00",
+            "reposo/01",
+            "reposo/02",
+            "reposo/03",
+            "reposo/04",
+            "reposo/05"
+          ],
+          "fps": 5,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "shoot": {
+          "type": "frames",
+          "frames": [
+            "ataque/00",
+            "ataque/01",
+            "ataque/02",
+            "ataque/03",
+            "ataque/04",
+            "ataque/05"
+          ],
+          "fps": 14,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "idle_d": {
+          "type": "frames",
+          "frames": [
+            "reposo_d/00",
+            "reposo_d/01",
+            "reposo_d/02",
+            "reposo_d/03",
+            "reposo_d/04",
+            "reposo_d/05"
+          ],
+          "fps": 5,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "shoot_d": {
+          "type": "frames",
+          "frames": [
+            "ataque_d/00",
+            "ataque_d/01",
+            "ataque_d/02",
+            "ataque_d/03",
+            "ataque_d/04",
+            "ataque_d/05"
+          ],
+          "fps": 14,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "idle_m": {
+          "type": "frames",
+          "frames": [
+            "reposo_m/00",
+            "reposo_m/01",
+            "reposo_m/02",
+            "reposo_m/03",
+            "reposo_m/04",
+            "reposo_m/05"
+          ],
+          "fps": 4,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "shoot_m": {
+          "type": "frames",
+          "frames": [
+            "ataque_m/00",
+            "ataque_m/01",
+            "ataque_m/02",
+            "ataque_m/03",
+            "ataque_m/04",
+            "ataque_m/05"
+          ],
+          "fps": 14,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "remains": {
+          "type": "frames",
+          "frames": [
+            "derrota/00",
+            "derrota/01",
+            "derrota/02",
+            "derrota/03",
+            "derrota/04",
+            "derrota/05"
+          ],
+          "fps": 6,
+          "repeat": 0,
+          "yoyo": false
+        }
+      },
+      "fallback": "idle"
+    },
+    "obj_planta_flor_miel": {
+      "atlas": "plantas_distancia",
+      "frame": "planta/miel/00",
+      "facing": "right",
+      "boardScale": 0.58,
+      "wear": [
+        {
+          "below": 0.66,
+          "state": "wear1"
+        },
+        {
+          "below": 0.33,
+          "state": "wear2"
+        }
+      ],
+      "clips": {
+        "idle": {
+          "type": "frames",
+          "frames": [
+            "planta/miel/00",
+            "planta/miel/01"
+          ],
+          "fps": 2,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "shoot": {
+          "type": "frames",
+          "frames": [
+            "planta/miel/02",
+            "planta/miel/03",
+            "planta/miel/04",
+            "planta/miel/05",
+            "planta/miel/06",
+            "planta/miel/00"
+          ],
+          "fps": 10,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "wear1": {
+          "type": "frames",
+          "frames": [
+            "planta/miel/07"
+          ],
+          "fps": 1,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "wear2": {
+          "type": "frames",
+          "frames": [
+            "planta/miel/08"
+          ],
+          "fps": 1,
+          "repeat": 0,
+          "yoyo": false
+        }
+      },
+      "fallback": "idle"
+    },
+    "obj_planta_carnivora": {
+      "atlas": "pl_carnivora",
+      "frame": "reposo/00",
+      "facing": "right",
+      "boardScale": 0.45,
+      "wear": [
+        {
+          "below": 0.66,
+          "state": "wear1"
+        },
+        {
+          "below": 0.33,
+          "state": "wear2"
+        }
+      ],
+      "clips": {
+        "idle": {
+          "type": "frames",
+          "frames": [
+            "reposo/00",
+            "reposo/01",
+            "reposo/02",
+            "reposo/03",
+            "reposo/04",
+            "reposo/05"
+          ],
+          "fps": 5,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "attack": {
+          "type": "frames",
+          "frames": [
+            "ataque/00",
+            "ataque/01",
+            "ataque/02"
+          ],
+          "fps": 12,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "digest": {
+          "type": "frames",
+          "frames": [
+            "ataque/03",
+            "ataque/04",
+            "ataque/05"
+          ],
+          "fps": 4,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "idle_d": {
+          "type": "frames",
+          "frames": [
+            "reposo_d/00",
+            "reposo_d/01",
+            "reposo_d/02",
+            "reposo_d/03",
+            "reposo_d/04",
+            "reposo_d/05"
+          ],
+          "fps": 5,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "attack_d": {
+          "type": "frames",
+          "frames": [
+            "ataque_d/00",
+            "ataque_d/01",
+            "ataque_d/02"
+          ],
+          "fps": 12,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "digest_d": {
+          "type": "frames",
+          "frames": [
+            "ataque_d/03",
+            "ataque_d/04",
+            "ataque_d/05"
+          ],
+          "fps": 4,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "idle_m": {
+          "type": "frames",
+          "frames": [
+            "reposo_m/00",
+            "reposo_m/01",
+            "reposo_m/02",
+            "reposo_m/03",
+            "reposo_m/04",
+            "reposo_m/05"
+          ],
+          "fps": 4,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "attack_m": {
+          "type": "frames",
+          "frames": [
+            "ataque_m/00",
+            "ataque_m/01",
+            "ataque_m/02"
+          ],
+          "fps": 12,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "digest_m": {
+          "type": "frames",
+          "frames": [
+            "ataque_m/03",
+            "ataque_m/04",
+            "ataque_m/05"
+          ],
+          "fps": 4,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "remains": {
+          "type": "frames",
+          "frames": [
+            "derrota/00",
+            "derrota/01",
+            "derrota/02",
+            "derrota/03",
+            "derrota/04",
+            "derrota/05"
+          ],
+          "fps": 6,
+          "repeat": 0,
+          "yoyo": false
+        }
+      },
+      "fallback": "idle"
+    },
+    "obj_planta_cactus": {
+      "atlas": "pl_cactus",
+      "frame": "reposo/00",
+      "facing": "right",
+      "boardScale": 0.45,
+      "wear": [
+        {
+          "below": 0.66,
+          "state": "wear1"
+        },
+        {
+          "below": 0.33,
+          "state": "wear2"
+        }
+      ],
+      "clips": {
+        "idle": {
+          "type": "frames",
+          "frames": [
+            "reposo/00",
+            "reposo/01",
+            "reposo/02",
+            "reposo/03",
+            "reposo/04",
+            "reposo/05"
+          ],
+          "fps": 5,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "shoot": {
+          "type": "frames",
+          "frames": [
+            "ataque/00",
+            "ataque/01",
+            "ataque/02",
+            "ataque/03",
+            "ataque/04",
+            "ataque/05"
+          ],
+          "fps": 14,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "shoot_up": {
+          "type": "frames",
+          "frames": [
+            "ataque_arriba/00",
+            "ataque_arriba/01",
+            "ataque_arriba/02",
+            "ataque_arriba/03",
+            "ataque_arriba/04",
+            "ataque_arriba/05"
+          ],
+          "fps": 14,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "idle_d": {
+          "type": "frames",
+          "frames": [
+            "reposo_d/00",
+            "reposo_d/01",
+            "reposo_d/02",
+            "reposo_d/03",
+            "reposo_d/04",
+            "reposo_d/05"
+          ],
+          "fps": 5,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "shoot_d": {
+          "type": "frames",
+          "frames": [
+            "ataque_d/00",
+            "ataque_d/01",
+            "ataque_d/02",
+            "ataque_d/03",
+            "ataque_d/04",
+            "ataque_d/05"
+          ],
+          "fps": 14,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "shoot_up_d": {
+          "type": "frames",
+          "frames": [
+            "ataque_arriba_d/00",
+            "ataque_arriba_d/01",
+            "ataque_arriba_d/02",
+            "ataque_arriba_d/03",
+            "ataque_arriba_d/04",
+            "ataque_arriba_d/05"
+          ],
+          "fps": 14,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "idle_m": {
+          "type": "frames",
+          "frames": [
+            "reposo_m/00",
+            "reposo_m/01",
+            "reposo_m/02",
+            "reposo_m/03",
+            "reposo_m/04",
+            "reposo_m/05"
+          ],
+          "fps": 4,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "shoot_m": {
+          "type": "frames",
+          "frames": [
+            "ataque_m/00",
+            "ataque_m/01",
+            "ataque_m/02"
+          ],
+          "fps": 10,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "shoot_up_m": {
+          "type": "frames",
+          "frames": [
+            "ataque_arriba_m/00",
+            "ataque_arriba_m/01",
+            "ataque_arriba_m/02"
+          ],
+          "fps": 10,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "remains": {
+          "type": "frames",
+          "frames": [
+            "derrota/00",
+            "derrota/01",
+            "derrota/02",
+            "derrota/03",
+            "derrota/04",
+            "derrota/05"
+          ],
+          "fps": 6,
+          "repeat": 0,
+          "yoyo": false
+        }
+      },
+      "fallback": "idle"
+    },
+    "obj_planta_tomate_bomba": {
+      "atlas": "pl_tomate",
+      "frame": "reposo/00",
+      "facing": "right",
+      "boardScale": 0.45,
+      "wear": [
+        {
+          "below": 0.6,
+          "state": "wear1"
+        }
+      ],
+      "clips": {
+        "idle": {
+          "type": "frames",
+          "frames": [
+            "reposo/00",
+            "reposo/01",
+            "reposo/02",
+            "reposo/03",
+            "reposo/04",
+            "reposo/05"
+          ],
+          "fps": 3,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "idle_d": {
+          "type": "frames",
+          "frames": [
+            "reposo_d/00",
+            "reposo_d/01",
+            "reposo_d/02",
+            "reposo_d/03",
+            "reposo_d/04",
+            "reposo_d/05"
+          ],
+          "fps": 4,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "fuse": {
+          "type": "frames",
+          "frames": [
+            "mecha/00",
+            "mecha/01",
+            "mecha/02",
+            "mecha/03",
+            "mecha/04",
+            "mecha/05"
+          ],
+          "fps": 8,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "explode": {
+          "type": "frames",
+          "frames": [
+            "restos/00"
+          ],
+          "fps": 1,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "remains": {
+          "type": "frames",
+          "frames": [
+            "restos/00",
+            "restos/01",
+            "restos/02",
+            "restos/03",
+            "restos/04",
+            "restos/05"
+          ],
+          "fps": 4,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "explosion_fx": {
+          "type": "frames",
+          "frames": [
+            "explosion/00",
+            "explosion/01",
+            "explosion/02",
+            "explosion/03",
+            "explosion/04",
+            "explosion/05",
+            "explosion/06",
+            "explosion/07",
+            "explosion/08",
+            "explosion/09",
+            "explosion/10",
+            "explosion/11"
+          ],
+          "fps": 16,
+          "repeat": 0,
+          "yoyo": false
+        }
+      },
+      "fallback": "idle"
+    },
+    "obj_planta_patata_mina": {
+      "atlas": "pl_patata",
+      "frame": "reposo/00",
+      "facing": "right",
+      "boardScale": 0.45,
+      "wear": [
+        {
+          "below": 0.6,
+          "state": "wear1"
+        }
+      ],
+      "clips": {
+        "idle": {
+          "type": "frames",
+          "frames": [
+            "reposo/00",
+            "reposo/01"
+          ],
+          "fps": 3,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "idle_d": {
+          "type": "frames",
+          "frames": [
+            "reposo_d/00",
+            "reposo_d/01",
+            "reposo_d/02",
+            "reposo_d/03",
+            "reposo_d/04",
+            "reposo_d/05"
+          ],
+          "fps": 4,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "fuse": {
+          "type": "frames",
+          "frames": [
+            "mecha/00",
+            "mecha/01",
+            "mecha/02",
+            "mecha/03",
+            "mecha/04",
+            "mecha/05"
+          ],
+          "fps": 8,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "explode": {
+          "type": "frames",
+          "frames": [
+            "restos/00"
+          ],
+          "fps": 1,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "remains": {
+          "type": "frames",
+          "frames": [
+            "restos/00",
+            "restos/01",
+            "restos/02",
+            "restos/03",
+            "restos/04",
+            "restos/05"
+          ],
+          "fps": 4,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "explosion_fx": {
+          "type": "frames",
+          "frames": [
+            "explosion/00",
+            "explosion/01",
+            "explosion/02",
+            "explosion/03",
+            "explosion/04",
+            "explosion/05",
+            "explosion/06",
+            "explosion/07",
+            "explosion/08",
+            "explosion/09",
+            "explosion/10",
+            "explosion/11"
+          ],
+          "fps": 16,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "armed": {
+          "type": "frames",
+          "frames": [
+            "reposo/02",
+            "reposo/03",
+            "reposo/04",
+            "reposo/05"
+          ],
+          "fps": 4,
+          "repeat": -1,
+          "yoyo": false
+        }
+      },
+      "fallback": "idle"
+    },
+    "obj_planta_diente_leon": {
+      "atlas": "pl_diente_leon",
+      "frame": "reposo/00",
+      "facing": "right",
+      "boardScale": 0.45,
+      "wear": [
+        {
+          "below": 0.6,
+          "state": "wear1"
+        }
+      ],
+      "clips": {
+        "idle": {
+          "type": "frames",
+          "frames": [
+            "reposo/00",
+            "reposo/01",
+            "reposo/02",
+            "reposo/03",
+            "reposo/04",
+            "reposo/05"
+          ],
+          "fps": 3,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "idle_d": {
+          "type": "frames",
+          "frames": [
+            "reposo_d/00",
+            "reposo_d/01",
+            "reposo_d/02",
+            "reposo_d/03",
+            "reposo_d/04",
+            "reposo_d/05"
+          ],
+          "fps": 4,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "fuse": {
+          "type": "frames",
+          "frames": [
+            "mecha/00",
+            "mecha/01",
+            "mecha/02",
+            "mecha/03",
+            "mecha/04",
+            "mecha/05"
+          ],
+          "fps": 8,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "explode": {
+          "type": "frames",
+          "frames": [
+            "restos/00"
+          ],
+          "fps": 1,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "remains": {
+          "type": "frames",
+          "frames": [
+            "restos/00",
+            "restos/01",
+            "restos/02",
+            "restos/03",
+            "restos/04",
+            "restos/05"
+          ],
+          "fps": 4,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "explosion_fx": {
+          "type": "frames",
+          "frames": [
+            "explosion/00",
+            "explosion/01",
+            "explosion/02",
+            "explosion/03",
+            "explosion/04",
+            "explosion/05",
+            "explosion/06",
+            "explosion/07",
+            "explosion/08",
+            "explosion/09",
+            "explosion/10",
+            "explosion/11"
+          ],
+          "fps": 16,
+          "repeat": 0,
+          "yoyo": false
+        }
+      },
+      "fallback": "idle"
+    },
+    "obj_muro_calabaza": {
+      "atlas": "pl_calabaza",
+      "frame": "reposo/00",
+      "facing": "right",
+      "boardScale": 0.45,
+      "wear": [
+        {
+          "below": 0.85,
+          "state": "wear1"
+        },
+        {
+          "below": 0.7,
+          "state": "wear2"
+        },
+        {
+          "below": 0.55,
+          "state": "wear3"
+        },
+        {
+          "below": 0.4,
+          "state": "wear4"
+        },
+        {
+          "below": 0.25,
+          "state": "wear5"
+        },
+        {
+          "below": 0.12,
+          "state": "wear6"
+        }
+      ],
+      "clips": {
+        "idle": {
+          "type": "frames",
+          "frames": [
+            "reposo/00",
+            "reposo/01",
+            "reposo/02",
+            "reposo/03",
+            "reposo/04",
+            "reposo/05"
+          ],
+          "fps": 4,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "remains": {
+          "type": "frames",
+          "frames": [
+            "restos/00",
+            "restos/01",
+            "restos/02",
+            "restos/03",
+            "restos/04",
+            "restos/05"
+          ],
+          "fps": 6,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "wear1": {
+          "type": "frames",
+          "frames": [
+            "desgaste/00"
+          ],
+          "fps": 1,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "wear2": {
+          "type": "frames",
+          "frames": [
+            "desgaste/01"
+          ],
+          "fps": 1,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "wear3": {
+          "type": "frames",
+          "frames": [
+            "desgaste/02"
+          ],
+          "fps": 1,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "wear4": {
+          "type": "frames",
+          "frames": [
+            "desgaste/03"
+          ],
+          "fps": 1,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "wear5": {
+          "type": "frames",
+          "frames": [
+            "desgaste/04"
+          ],
+          "fps": 1,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "wear6": {
+          "type": "frames",
+          "frames": [
+            "desgaste/05"
+          ],
+          "fps": 1,
+          "repeat": 0,
+          "yoyo": false
+        }
+      },
+      "fallback": "idle"
+    },
+    "obj_muro_batata": {
+      "atlas": "pl_batata",
+      "frame": "reposo/00",
+      "facing": "right",
+      "boardScale": 0.45,
+      "wear": [
+        {
+          "below": 0.85,
+          "state": "wear1"
+        },
+        {
+          "below": 0.7,
+          "state": "wear2"
+        },
+        {
+          "below": 0.55,
+          "state": "wear3"
+        },
+        {
+          "below": 0.4,
+          "state": "wear4"
+        },
+        {
+          "below": 0.25,
+          "state": "wear5"
+        },
+        {
+          "below": 0.12,
+          "state": "wear6"
+        }
+      ],
+      "clips": {
+        "idle": {
+          "type": "frames",
+          "frames": [
+            "reposo/00",
+            "reposo/01",
+            "reposo/02",
+            "reposo/03",
+            "reposo/04",
+            "reposo/05"
+          ],
+          "fps": 4,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "remains": {
+          "type": "frames",
+          "frames": [
+            "restos/00",
+            "restos/01",
+            "restos/02",
+            "restos/03",
+            "restos/04",
+            "restos/05"
+          ],
+          "fps": 6,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "wear1": {
+          "type": "frames",
+          "frames": [
+            "desgaste/00"
+          ],
+          "fps": 1,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "wear2": {
+          "type": "frames",
+          "frames": [
+            "desgaste/01"
+          ],
+          "fps": 1,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "wear3": {
+          "type": "frames",
+          "frames": [
+            "desgaste/02"
+          ],
+          "fps": 1,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "wear4": {
+          "type": "frames",
+          "frames": [
+            "desgaste/03"
+          ],
+          "fps": 1,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "wear5": {
+          "type": "frames",
+          "frames": [
+            "desgaste/04"
+          ],
+          "fps": 1,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "wear6": {
+          "type": "frames",
+          "frames": [
+            "desgaste/05"
+          ],
+          "fps": 1,
+          "repeat": 0,
+          "yoyo": false
+        }
+      },
+      "fallback": "idle"
+    },
+    "obj_muro_repollo": {
+      "atlas": "pl_repollo",
+      "frame": "reposo/00",
+      "facing": "right",
+      "boardScale": 0.45,
+      "wear": [
+        {
+          "below": 0.85,
+          "state": "wear1"
+        },
+        {
+          "below": 0.7,
+          "state": "wear2"
+        },
+        {
+          "below": 0.55,
+          "state": "wear3"
+        },
+        {
+          "below": 0.4,
+          "state": "wear4"
+        },
+        {
+          "below": 0.25,
+          "state": "wear5"
+        },
+        {
+          "below": 0.12,
+          "state": "wear6"
+        }
+      ],
+      "clips": {
+        "idle": {
+          "type": "frames",
+          "frames": [
+            "reposo/00",
+            "reposo/01",
+            "reposo/02",
+            "reposo/03",
+            "reposo/04",
+            "reposo/05"
+          ],
+          "fps": 4,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "remains": {
+          "type": "frames",
+          "frames": [
+            "restos/00",
+            "restos/01",
+            "restos/02",
+            "restos/03",
+            "restos/04",
+            "restos/05"
+          ],
+          "fps": 6,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "wear1": {
+          "type": "frames",
+          "frames": [
+            "desgaste/00"
+          ],
+          "fps": 1,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "wear2": {
+          "type": "frames",
+          "frames": [
+            "desgaste/01"
+          ],
+          "fps": 1,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "wear3": {
+          "type": "frames",
+          "frames": [
+            "desgaste/02"
+          ],
+          "fps": 1,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "wear4": {
+          "type": "frames",
+          "frames": [
+            "desgaste/03"
+          ],
+          "fps": 1,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "wear5": {
+          "type": "frames",
+          "frames": [
+            "desgaste/04"
+          ],
+          "fps": 1,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "wear6": {
+          "type": "frames",
+          "frames": [
+            "desgaste/05"
+          ],
+          "fps": 1,
+          "repeat": 0,
+          "yoyo": false
+        }
+      },
+      "fallback": "idle"
+    },
+    "obj_muro_yuca": {
+      "atlas": "pl_yuca",
+      "frame": "reposo/00",
+      "facing": "right",
+      "boardScale": 0.45,
+      "wear": [
+        {
+          "below": 0.85,
+          "state": "wear1"
+        },
+        {
+          "below": 0.7,
+          "state": "wear2"
+        },
+        {
+          "below": 0.55,
+          "state": "wear3"
+        },
+        {
+          "below": 0.4,
+          "state": "wear4"
+        },
+        {
+          "below": 0.25,
+          "state": "wear5"
+        },
+        {
+          "below": 0.12,
+          "state": "wear6"
+        }
+      ],
+      "clips": {
+        "idle": {
+          "type": "frames",
+          "frames": [
+            "reposo/00",
+            "reposo/01",
+            "reposo/02",
+            "reposo/03",
+            "reposo/04",
+            "reposo/05"
+          ],
+          "fps": 4,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "remains": {
+          "type": "frames",
+          "frames": [
+            "restos/00",
+            "restos/01",
+            "restos/02",
+            "restos/03",
+            "restos/04",
+            "restos/05"
+          ],
+          "fps": 6,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "wear1": {
+          "type": "frames",
+          "frames": [
+            "desgaste/00"
+          ],
+          "fps": 1,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "wear2": {
+          "type": "frames",
+          "frames": [
+            "desgaste/01"
+          ],
+          "fps": 1,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "wear3": {
+          "type": "frames",
+          "frames": [
+            "desgaste/02"
+          ],
+          "fps": 1,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "wear4": {
+          "type": "frames",
+          "frames": [
+            "desgaste/03"
+          ],
+          "fps": 1,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "wear5": {
+          "type": "frames",
+          "frames": [
+            "desgaste/04"
+          ],
+          "fps": 1,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "wear6": {
+          "type": "frames",
+          "frames": [
+            "desgaste/05"
+          ],
+          "fps": 1,
+          "repeat": 0,
+          "yoyo": false
+        }
+      },
+      "fallback": "idle"
+    }
+  },
+  "stateClips": {
+    "obrera": {
+      "character": "ant_obrera",
+      "stateClips": {
+        "walking": "walk_frames",
+        "slowed": "walk_frames",
+        "changingLane": "walk_frames",
+        "attacking": "attack",
+        "stunned": "stunned",
+        "stuck": "stuck",
+        "dying": "die",
+        "idle": "idle"
+      }
+    },
+    "soldado": {
+      "character": "ant_soldado",
+      "stateClips": {
+        "walking": "walk_frames",
+        "slowed": "walk_frames",
+        "changingLane": "walk_frames",
+        "attacking": "attack",
+        "stunned": "stunned",
+        "stuck": "stuck",
+        "dying": "die",
+        "idle": "idle"
+      }
+    },
+    "cortadora": {
+      "character": "ant_cortadora",
+      "stateClips": {
+        "walking": "walk_frames",
+        "slowed": "walk_frames",
+        "changingLane": "walk_frames",
+        "attacking": "attack",
+        "stunned": "stunned",
+        "stuck": "stuck",
+        "dying": "die",
+        "idle": "idle"
+      }
+    },
+    "alada": {
+      "character": "ant_alada",
+      "stateClips": {
+        "walking": "fly",
+        "slowed": "fly",
+        "changingLane": "fly",
+        "attacking": "attack",
+        "stunned": "stunned",
+        "stuck": "stuck",
+        "dying": "die",
+        "idle": "idle"
+      }
+    },
+    "excavadora": {
+      "character": "ant_excavadora",
+      "stateClips": {
+        "walking": "walk_frames",
+        "slowed": "walk_frames",
+        "changingLane": "walk_frames",
+        "attacking": "attack",
+        "stunned": "stunned",
+        "stuck": "stuck",
+        "dying": "die",
+        "idle": "idle",
+        "burrowing": "walk"
+      }
+    },
+    "acida": {
+      "character": "ant_acida",
+      "stateClips": {
+        "walking": "walk_frames",
+        "slowed": "walk_frames",
+        "changingLane": "walk_frames",
+        "attacking": "attack",
+        "stunned": "stunned",
+        "stuck": "stuck",
+        "dying": "die",
+        "idle": "idle"
+      }
+    },
+    "puente": {
+      "character": "ant_puente",
+      "stateClips": {
+        "walking": "walk",
+        "slowed": "walk",
+        "changingLane": "lane_change",
+        "attacking": "attack",
+        "stunned": "stunned",
+        "stuck": "stuck",
+        "dying": "die",
+        "idle": "idle"
+      }
+    },
+    "ladrona": {
+      "character": "ant_ladrona",
+      "stateClips": {
+        "walking": "walk_frames",
+        "slowed": "walk_frames",
+        "changingLane": "walk_frames",
+        "attacking": "attack",
+        "stunned": "stunned",
+        "stuck": "stuck",
+        "dying": "die",
+        "idle": "idle",
+        "fleeing": "flee"
+      }
+    },
+    "reina": {
+      "character": "ant_reina",
+      "stateClips": {
+        "walking": "walk_frames",
+        "slowed": "walk_frames",
+        "changingLane": "walk_frames",
+        "attacking": "attack",
+        "stunned": "stunned",
+        "stuck": "stuck",
+        "dying": "die",
+        "idle": "idle"
+      }
+    },
+    "molino_viento": {
+      "character": "obj_molino_viento",
+      "stateClips": {
+        "idle": "idle"
+      }
+    },
+    "fardo_paja": {
+      "character": "obj_fardo_paja",
+      "stateClips": {
+        "idle": "idle"
+      }
+    },
+    "espantapajaros": {
+      "character": "obj_espantapajaros",
+      "stateClips": {
+        "idle": "idle"
+      }
+    },
+    "gallina": {
+      "character": "obj_gallina",
+      "stateClips": {
+        "idle": "idle",
+        "attacking": "idle"
+      }
+    },
+    "panal_abejas": {
+      "character": "obj_panal_abejas",
+      "stateClips": {
+        "idle": "idle"
+      }
+    },
+    "aspersor": {
+      "character": "obj_aspersor",
+      "stateClips": {
+        "idle": "idle"
+      }
+    },
+    "charco_barro": {
+      "character": "obj_charco_barro",
+      "stateClips": {
+        "idle": "idle"
+      }
+    },
+    "trampa_miel": {
+      "character": "obj_trampa_miel",
+      "stateClips": {
+        "idle": "idle"
+      }
+    },
+    "catapulta_calabazas": {
+      "character": "obj_catapulta_calabazas",
+      "stateClips": {
+        "idle": "idle",
+        "attacking": "fire"
+      }
+    },
+    "linea_tiza": {
+      "character": "obj_linea_tiza",
+      "stateClips": {
+        "idle": "idle"
+      }
+    },
+    "gato_granero": {
+      "character": "obj_gato_granero",
+      "stateClips": {
+        "idle": "idle",
+        "attacking": "attack"
+      }
+    },
+    "ventilador_establo": {
+      "character": "obj_ventilador_establo",
+      "stateClips": {
+        "idle": "idle"
+      }
+    },
+    "planta_trigo": {
+      "character": "obj_planta_trigo",
+      "stateClips": {
+        "idle": "idle",
+        "producing": "produce"
+      }
+    },
+    "planta_maiz": {
+      "character": "obj_planta_maiz",
+      "stateClips": {
+        "idle": "idle",
+        "producing": "produce"
+      }
+    },
+    "planta_frijol": {
+      "character": "obj_planta_frijol",
+      "stateClips": {
+        "idle": "idle",
+        "producing": "shoot",
+        "wear1": "idle_d",
+        "wear2": "idle_m",
+        "producing@wear1": "shoot_d",
+        "producing@wear2": "shoot_m",
+        "remains": "remains"
+      }
+    },
+    "planta_cebada": {
+      "character": "obj_planta_cebada",
+      "stateClips": {
+        "idle": "idle",
+        "producing": "produce"
+      }
+    },
+    "planta_margarita": {
+      "character": "obj_planta_margarita",
+      "stateClips": {
+        "idle": "idle",
+        "producing": "produce"
+      }
+    },
+    "fx_semilla": {
+      "character": "fx_semilla",
+      "stateClips": {
+        "flying": "fly"
+      }
+    },
+    "planta_guisante": {
+      "character": "obj_planta_guisante",
+      "stateClips": {
+        "idle": "idle",
+        "producing": "shoot",
+        "wear1": "idle_d",
+        "wear2": "idle_m",
+        "producing@wear1": "shoot_d",
+        "producing@wear2": "shoot_m",
+        "remains": "remains"
+      }
+    },
+    "planta_bellota": {
+      "character": "obj_planta_bellota",
+      "stateClips": {
+        "idle": "idle",
+        "producing": "shoot",
+        "wear1": "idle_d",
+        "wear2": "idle_m",
+        "producing@wear1": "shoot_d",
+        "producing@wear2": "shoot_m",
+        "remains": "remains"
+      }
+    },
+    "planta_chile": {
+      "character": "obj_planta_chile",
+      "stateClips": {
+        "idle": "idle",
+        "producing": "shoot",
+        "wear1": "idle_d",
+        "wear2": "idle_m",
+        "producing@wear1": "shoot_d",
+        "producing@wear2": "shoot_m",
+        "remains": "remains"
+      }
+    },
+    "planta_cereza": {
+      "character": "obj_planta_cereza",
+      "stateClips": {
+        "idle": "idle",
+        "producing": "shoot",
+        "wear1": "idle_d",
+        "wear2": "idle_m",
+        "producing@wear1": "shoot_d",
+        "producing@wear2": "shoot_m",
+        "remains": "remains"
+      }
+    },
+    "planta_flor_miel": {
+      "character": "obj_planta_flor_miel",
+      "stateClips": {
+        "idle": "idle",
+        "producing": "shoot",
+        "wear1": "wear1",
+        "wear2": "wear2"
+      }
+    },
+    "planta_carnivora": {
+      "character": "obj_planta_carnivora",
+      "stateClips": {
+        "idle": "idle",
+        "attack": "attack",
+        "digest": "digest",
+        "wear1": "idle_d",
+        "wear2": "idle_m",
+        "attack@wear1": "attack_d",
+        "attack@wear2": "attack_m",
+        "digest@wear1": "digest_d",
+        "digest@wear2": "digest_m",
+        "remains": "remains"
+      }
+    },
+    "planta_cactus": {
+      "character": "obj_planta_cactus",
+      "stateClips": {
+        "idle": "idle",
+        "producing": "shoot",
+        "wear1": "idle_d",
+        "wear2": "idle_m",
+        "producing@wear1": "shoot_d",
+        "producing@wear2": "shoot_m",
+        "remains": "remains",
+        "producing:pua_alta": "shoot_up",
+        "producing:pua_alta@wear1": "shoot_up_d",
+        "producing:pua_alta@wear2": "shoot_up_m"
+      }
+    },
+    "planta_tomate_bomba": {
+      "character": "obj_planta_tomate_bomba",
+      "stateClips": {
+        "idle": "idle",
+        "wear1": "idle_d",
+        "fuse": "fuse",
+        "explode": "explode",
+        "remains": "remains"
+      }
+    },
+    "planta_patata_mina": {
+      "character": "obj_planta_patata_mina",
+      "stateClips": {
+        "idle": "idle",
+        "wear1": "idle_d",
+        "fuse": "fuse",
+        "explode": "explode",
+        "remains": "remains",
+        "armed": "armed"
+      }
+    },
+    "planta_diente_leon": {
+      "character": "obj_planta_diente_leon",
+      "stateClips": {
+        "idle": "idle",
+        "wear1": "idle_d",
+        "fuse": "fuse",
+        "explode": "explode",
+        "remains": "remains"
+      }
+    },
+    "muro_calabaza": {
+      "character": "obj_muro_calabaza",
+      "stateClips": {
+        "idle": "idle",
+        "remains": "remains",
+        "wear1": "wear1",
+        "wear2": "wear2",
+        "wear3": "wear3",
+        "wear4": "wear4",
+        "wear5": "wear5",
+        "wear6": "wear6"
+      }
+    },
+    "muro_batata": {
+      "character": "obj_muro_batata",
+      "stateClips": {
+        "idle": "idle",
+        "remains": "remains",
+        "wear1": "wear1",
+        "wear2": "wear2",
+        "wear3": "wear3",
+        "wear4": "wear4",
+        "wear5": "wear5",
+        "wear6": "wear6"
+      }
+    },
+    "muro_repollo": {
+      "character": "obj_muro_repollo",
+      "stateClips": {
+        "idle": "idle",
+        "remains": "remains",
+        "wear1": "wear1",
+        "wear2": "wear2",
+        "wear3": "wear3",
+        "wear4": "wear4",
+        "wear5": "wear5",
+        "wear6": "wear6"
+      }
+    },
+    "muro_yuca": {
+      "character": "obj_muro_yuca",
+      "stateClips": {
+        "idle": "idle",
+        "remains": "remains",
+        "wear1": "wear1",
+        "wear2": "wear2",
+        "wear3": "wear3",
+        "wear4": "wear4",
+        "wear5": "wear5",
+        "wear6": "wear6"
+      }
+    }
+  }
+}

@@ -1,0 +1,98 @@
+[
+  {
+    "id": "SELECT",
+    "kind": "pointer",
+    "description": "Seleccionar la casilla (u objeto) bajo el puntero"
+  },
+  {
+    "id": "CONFIRM",
+    "kind": "button",
+    "description": "Aceptar en menús; colocar o seleccionar en el cursor de casillas"
+  },
+  {
+    "id": "CANCEL",
+    "kind": "button",
+    "description": "Cancelar la colocación o cerrar el panel; sin nada que cancelar, pausa la partida"
+  },
+  {
+    "id": "PAUSE",
+    "kind": "button",
+    "description": "Pausar o reanudar"
+  },
+  {
+    "id": "DEBUG_TOGGLE",
+    "kind": "button",
+    "description": "Mostrar u ocultar el overlay de depuración (solo desarrollo)"
+  },
+  {
+    "id": "CAMERA_SWITCH",
+    "kind": "button",
+    "description": "Alternar entre la vista lateral y el Plano del granjero (mapa de calor de rastros)"
+  },
+  {
+    "id": "SELECT_OBJECT",
+    "kind": "button",
+    "description": "Elegir el objeto de la barra (la ranura sale de la tecla: 1..8)"
+  },
+  {
+    "id": "PLACE_OBJECT",
+    "kind": "pointer",
+    "description": "Colocar el objeto elegido en la casilla (puntero o cursor de casillas)"
+  },
+  {
+    "id": "PLACE_OBJECT_MULTI",
+    "kind": "pointer",
+    "description": "Colocar y seguir colocando el mismo objeto (Mayús + clic)"
+  },
+  {
+    "id": "REMOVE_OBJECT",
+    "kind": "button",
+    "description": "Retirar el objeto inspeccionado"
+  },
+  {
+    "id": "GRID_UP",
+    "kind": "button",
+    "repeatable": true,
+    "description": "Cursor de casillas: arriba"
+  },
+  {
+    "id": "GRID_DOWN",
+    "kind": "button",
+    "repeatable": true,
+    "description": "Cursor de casillas: abajo"
+  },
+  {
+    "id": "GRID_LEFT",
+    "kind": "button",
+    "repeatable": true,
+    "description": "Cursor de casillas: izquierda"
+  },
+  {
+    "id": "GRID_RIGHT",
+    "kind": "button",
+    "repeatable": true,
+    "description": "Cursor de casillas: derecha"
+  },
+  {
+    "id": "SELECT_ABILITY",
+    "kind": "button",
+    "description": "Elegir el poder de la barra (la ranura sale de la tecla: Q W E R T Y)"
+  },
+  {
+    "id": "ABILITY_TARGET",
+    "kind": "button",
+    "description": "Señalar el objetivo del poder elegido (carril, objeto o casilla)"
+  },
+  {
+    "id": "CAMERA_ZOOM_IN",
+    "kind": "button",
+    "repeatable": true,
+    "description": "Acercar la cámara"
+  },
+  {
+    "id": "CAMERA_ZOOM_OUT",
+    "kind": "button",
+    "repeatable": true,
+    "description": "Alejar la cámara"
+  }
+]

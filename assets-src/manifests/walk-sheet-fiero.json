@@ -1,0 +1,13 @@
+{
+ "id": "ants_walk_fiero",
+ "source": "assets-src/originals/base/ants-sprints-tipos-feroses.png",
+ "sha256": "0a888ac873ed45c29540212f8dc10d40705449f369ca69bd8b2ef801fdfd44f1",
+ "size": [1536, 1024],
+ "alphaCutoff": 40,
+ "scale": 0.53,
+ "framePrefix": "antwalkfiero",
+ "layout": "components",
+ "components": { "threshold": 200, "minArea": 1500, "margin": 16, "glowReach": 4 },
+ "fps": 10,
+ "ants": ["obrera", "soldado", "cortadora", "alada", "excavadora", "acida", "ladrona", "reina"]
+}

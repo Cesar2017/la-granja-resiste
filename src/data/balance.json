@@ -1,0 +1,72 @@
+{
+  "sim": {
+    "tickRate": 60,
+    "maxTicksPerFrame": 5
+  },
+  "economy": {
+    "startGrains": 100,
+    "crumbValue": 5,
+    "crumbTtl": 8
+  },
+  "pheromone": {
+    "halfLife": 12,
+    "workerDeposit": 0.35,
+    "followThreshold": 0.15,
+    "straightBias": 1.25,
+    "avalancheIntensity": 1.0,
+    "sprinklerErasePulse": 1.0,
+    "diffusion": 0
+  },
+  "lanes": {
+    "contactOffset": 0.35,
+    "laneChangeAtMidpoint": 0.5
+  },
+  "director": {
+    "evalEvery": 5,
+    "recentWindow": 20,
+    "easyIf": {
+      "minGrains": 200,
+      "maxGranaryDamageRecent": 0,
+      "maxAntsPastCol": {
+        "col": 5,
+        "count": 0
+      }
+    },
+    "hardIf": {
+      "granaryDamageRecent": 20,
+      "antsPastCol": {
+        "col": 3,
+        "count": 3
+      }
+    },
+    "easyBonus": {
+      "antIds": [
+        "alada",
+        "ladrona"
+      ],
+      "maxExtraPerWave": 1
+    },
+    "hardDelay": {
+      "seconds": 6,
+      "maxTotal": 24
+    }
+  },
+  "pools": {
+    "ant": 256,
+    "projectile": 256,
+    "pickup": 128,
+    "fx": 256
+  },
+  "fx": {
+    "maxParticles": 600
+  },
+  "provisional": true,
+  "waves": {
+    "warning": 5,
+    "calmAfterAvalanche": 15,
+    "avalancheSpacing": 0.7
+  },
+  "rules": {
+    "granaryHealth": 100
+  }
+}

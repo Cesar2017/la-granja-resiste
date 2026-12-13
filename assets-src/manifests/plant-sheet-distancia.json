@@ -1,0 +1,71 @@
+{
+ "id": "plantas_distancia",
+ "source": "assets-src/originals/base/semillas-ataque-distacia.png",
+ "sha256": "acb6e2bc9daccb993e0f2ebc897a5098bd250d63b832c4e5a82af1e30f55c24e",
+ "size": [
+  1344,
+  756
+ ],
+ "grid": {
+  "cols": 10,
+  "rows": 5
+ },
+ "background": {
+  "color": "#15181d",
+  "tolerance": 14,
+  "glowReach": 60,
+  "glowFull": 90,
+  "glowRows": [
+   2,
+   4
+  ],
+  "glowCols": [
+   9
+  ],
+  "holeMin": 250,
+  "native": true
+ },
+ "fps": 6,
+ "rows": [
+  {
+   "name": "guisante",
+   "prefix": "planta",
+   "pivot": "ground",
+   "centerCols": [
+    9
+   ]
+  },
+  {
+   "name": "bellota",
+   "prefix": "planta",
+   "pivot": "ground",
+   "centerCols": [
+    9
+   ]
+  },
+  {
+   "name": "chile",
+   "prefix": "planta",
+   "pivot": "ground",
+   "centerCols": [
+    9
+   ]
+  },
+  {
+   "name": "cereza",
+   "prefix": "planta",
+   "pivot": "ground",
+   "centerCols": [
+    9
+   ]
+  },
+  {
+   "name": "miel",
+   "prefix": "planta",
+   "pivot": "ground",
+   "centerCols": [
+    9
+   ]
+  }
+ ]
+}

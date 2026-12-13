@@ -1,0 +1,220 @@
+{
+ "refHeight": 150,
+ "fxMax": 300,
+ "projMax": 96,
+ "pad": 2,
+ "atlasWidth": 2048,
+ "atlases": [
+  {
+   "id": "pl_guisante",
+   "sheets": [
+    {
+     "file": "ataque/guisante-lanzador-1.png",
+     "layout": "disparo1"
+    },
+    {
+     "file": "ataque/guisante-lanzador-2.png",
+     "layout": "disparo2"
+    }
+   ]
+  },
+  {
+   "id": "pl_bellota",
+   "sheets": [
+    {
+     "file": "ataque/bellota-1.png",
+     "layout": "disparo1"
+    },
+    {
+     "file": "ataque/bellota-2.png",
+     "layout": "disparo2"
+    }
+   ]
+  },
+  {
+   "id": "pl_chile",
+   "sheets": [
+    {
+     "file": "ataque/chile-ardiente-1.png",
+     "layout": "disparo1"
+    },
+    {
+     "file": "ataque/chile-ardiente-2.png",
+     "layout": "disparo2"
+    }
+   ]
+  },
+  {
+   "id": "pl_cereza",
+   "sheets": [
+    {
+     "file": "ataque/cereza-disparo-1.png",
+     "layout": "disparo1"
+    },
+    {
+     "file": "ataque/cereza-disparo-2.png",
+     "layout": "disparo2"
+    }
+   ]
+  },
+  {
+   "id": "pl_frijol",
+   "sheets": [
+    {
+     "file": "ataque/Frijo-lanzasemillas-1.png",
+     "layout": "disparo1"
+    },
+    {
+     "file": "ataque/Frijo-lanzasemillas-2.png",
+     "layout": "disparo2"
+    }
+   ]
+  },
+  {
+   "id": "pl_carnivora",
+   "sheets": [
+    {
+     "file": "ataque/planta-carnibora-1.png",
+     "layout": "disparo1"
+    },
+    {
+     "file": "ataque/planta-carnibora-2.png",
+     "layout": "disparo2"
+    }
+   ]
+  },
+  {
+   "id": "pl_cactus",
+   "sheets": [
+    {
+     "file": "ataque/cactus-pinchudo-1.png",
+     "layout": "cactus1"
+    },
+    {
+     "file": "ataque/cactus-pinchudo-2.png",
+     "layout": "cactus2"
+    }
+   ]
+  },
+  {
+   "id": "pl_tomate",
+   "sheets": [
+    {
+     "file": "ataque/Tomate-bomba-1.png",
+     "layout": "insitu1"
+    },
+    {
+     "file": "ataque/Tomate-bomba-2.png",
+     "layout": "efecto"
+    }
+   ]
+  },
+  {
+   "id": "pl_patata",
+   "sheets": [
+    {
+     "file": "ataque/patata-mina-1.png",
+     "layout": "insitu1"
+    },
+    {
+     "file": "ataque/patata-mina-2.png",
+     "layout": "efecto"
+    }
+   ]
+  },
+  {
+   "id": "pl_diente_leon",
+   "sheets": [
+    {
+     "file": "ataque/diente-de-leon-1.png",
+     "layout": "insitu1"
+    },
+    {
+     "file": "ataque/diente-de-leon-2.png",
+     "layout": "efecto"
+    }
+   ]
+  },
+  {
+   "id": "pl_calabaza",
+   "sheets": [
+    {
+     "file": "defenza/calabaza-muro.png",
+     "layout": "muro"
+    }
+   ]
+  },
+  {
+   "id": "pl_batata",
+   "sheets": [
+    {
+     "file": "defenza/Camote-muro.png",
+     "layout": "muro"
+    }
+   ]
+  },
+  {
+   "id": "pl_repollo",
+   "sheets": [
+    {
+     "file": "defenza/repollo-muro.png",
+     "layout": "muro"
+    }
+   ]
+  },
+  {
+   "id": "pl_yuca",
+   "sheets": [
+    {
+     "file": "defenza/yuca-muro.png",
+     "layout": "muro"
+    }
+   ]
+  },
+  {
+   "id": "pl_trigo",
+   "sheets": [
+    {
+     "file": "semilla/trigo dorado.png",
+     "layout": "semilla"
+    }
+   ]
+  },
+  {
+   "id": "pl_cebada",
+   "sheets": [
+    {
+     "file": "semilla/cebada.png",
+     "layout": "semilla"
+    }
+   ]
+  },
+  {
+   "id": "pl_margarita",
+   "sheets": [
+    {
+     "file": "semilla/Margarina.png",
+     "layout": "semilla"
+    }
+   ]
+  },
+  {
+   "id": "pl_maiz",
+   "sheets": [
+    {
+     "file": "semilla/Maiz.png",
+     "layout": "semilla"
+    }
+   ]
+  },
+  {
+   "id": "pl_proyectiles",
+   "sheets": [
+    {
+     "file": "proyectiles/proyectiles-1.png",
+     "layout": "proyectiles"
+    }
+   ]
+  }
+ ]
+}

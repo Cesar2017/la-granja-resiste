@@ -1,0 +1,23 @@
+[
+  { "id": "pasto", "buildable": true, "walkable": true, "visual": "pasto" },
+  { "id": "piedra", "buildable": false, "walkable": true, "visual": "piedra", "provisional": true },
+  {
+    "id": "charco",
+    "buildable": true,
+    "walkable": true,
+    "slow": { "magnitude": 0.35, "source": "terrain" },
+    "wetVariant": { "slowMagnitude": 0.5 },
+    "visual": "charco",
+    "provisional": true
+  },
+  {
+    "id": "barro",
+    "buildable": true,
+    "walkable": true,
+    "slow": { "magnitude": 0.35, "source": "terrain" },
+    "wetVariant": { "slowMagnitude": 0.5 },
+    "visual": "barro",
+    "provisional": true
+  },
+  { "id": "surco", "buildable": true, "walkable": true, "allowedTags": ["cultivo"], "visual": "surco", "provisional": true }
+]

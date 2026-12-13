@@ -1,0 +1,15 @@
+{
+ "id": "ants_walk",
+ "source": "assets-src/originals/base/ants-sprints-tipos.png",
+ "sha256": "2cbb2177c3cf13b5d605098448f09dab0e3aa70eb9109823df25fc16825d3c06",
+ "size": [1536, 1024],
+ "alphaCutoff": 40,
+ "scale": 0.72,
+ "window": [192, 144],
+ "colLeft": [77, 300, 522, 751, 977, 1201],
+ "colMargin": 12,
+ "rowTop": [6, 138, 266, 383, 522, 649, 774, 897],
+ "rowMargin": 8,
+ "fps": 10,
+ "ants": ["obrera", "soldado", "cortadora", "alada", "excavadora", "acida", "ladrona", "reina"]
+}

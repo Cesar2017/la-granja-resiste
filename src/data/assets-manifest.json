@@ -1,0 +1,144 @@
+{
+  "groups": {
+    "core": [
+      {
+        "key": "granja_base",
+        "type": "atlas",
+        "url": "assets/atlases/granja_base.png",
+        "atlasJson": "assets/atlases/granja_base.json"
+      },
+      {
+        "key": "ants_walk",
+        "type": "atlas",
+        "url": "assets/atlases/ants_walk.png",
+        "atlasJson": "assets/atlases/ants_walk.json"
+      },
+      {
+        "key": "ants_walk_fiero",
+        "type": "atlas",
+        "url": "assets/atlases/ants_walk_fiero.png",
+        "atlasJson": "assets/atlases/ants_walk_fiero.json"
+      },
+      {
+        "key": "plantas_distancia",
+        "type": "atlas",
+        "url": "assets/atlases/plantas_distancia.png",
+        "atlasJson": "assets/atlases/plantas_distancia.json"
+      },
+      {
+        "key": "pl_guisante",
+        "type": "atlas",
+        "url": "assets/atlases/pl_guisante.webp",
+        "atlasJson": "assets/atlases/pl_guisante.json"
+      },
+      {
+        "key": "pl_bellota",
+        "type": "atlas",
+        "url": "assets/atlases/pl_bellota.webp",
+        "atlasJson": "assets/atlases/pl_bellota.json"
+      },
+      {
+        "key": "pl_chile",
+        "type": "atlas",
+        "url": "assets/atlases/pl_chile.webp",
+        "atlasJson": "assets/atlases/pl_chile.json"
+      },
+      {
+        "key": "pl_cereza",
+        "type": "atlas",
+        "url": "assets/atlases/pl_cereza.webp",
+        "atlasJson": "assets/atlases/pl_cereza.json"
+      },
+      {
+        "key": "pl_frijol",
+        "type": "atlas",
+        "url": "assets/atlases/pl_frijol.webp",
+        "atlasJson": "assets/atlases/pl_frijol.json"
+      },
+      {
+        "key": "pl_carnivora",
+        "type": "atlas",
+        "url": "assets/atlases/pl_carnivora.webp",
+        "atlasJson": "assets/atlases/pl_carnivora.json"
+      },
+      {
+        "key": "pl_cactus",
+        "type": "atlas",
+        "url": "assets/atlases/pl_cactus.webp",
+        "atlasJson": "assets/atlases/pl_cactus.json"
+      },
+      {
+        "key": "pl_tomate",
+        "type": "atlas",
+        "url": "assets/atlases/pl_tomate.webp",
+        "atlasJson": "assets/atlases/pl_tomate.json"
+      },
+      {
+        "key": "pl_patata",
+        "type": "atlas",
+        "url": "assets/atlases/pl_patata.webp",
+        "atlasJson": "assets/atlases/pl_patata.json"
+      },
+      {
+        "key": "pl_diente_leon",
+        "type": "atlas",
+        "url": "assets/atlases/pl_diente_leon.webp",
+        "atlasJson": "assets/atlases/pl_diente_leon.json"
+      },
+      {
+        "key": "pl_calabaza",
+        "type": "atlas",
+        "url": "assets/atlases/pl_calabaza.webp",
+        "atlasJson": "assets/atlases/pl_calabaza.json"
+      },
+      {
+        "key": "pl_batata",
+        "type": "atlas",
+        "url": "assets/atlases/pl_batata.webp",
+        "atlasJson": "assets/atlases/pl_batata.json"
+      },
+      {
+        "key": "pl_repollo",
+        "type": "atlas",
+        "url": "assets/atlases/pl_repollo.webp",
+        "atlasJson": "assets/atlases/pl_repollo.json"
+      },
+      {
+        "key": "pl_yuca",
+        "type": "atlas",
+        "url": "assets/atlases/pl_yuca.webp",
+        "atlasJson": "assets/atlases/pl_yuca.json"
+      },
+      {
+        "key": "pl_trigo",
+        "type": "atlas",
+        "url": "assets/atlases/pl_trigo.webp",
+        "atlasJson": "assets/atlases/pl_trigo.json"
+      },
+      {
+        "key": "pl_cebada",
+        "type": "atlas",
+        "url": "assets/atlases/pl_cebada.webp",
+        "atlasJson": "assets/atlases/pl_cebada.json"
+      },
+      {
+        "key": "pl_margarita",
+        "type": "atlas",
+        "url": "assets/atlases/pl_margarita.webp",
+        "atlasJson": "assets/atlases/pl_margarita.json"
+      },
+      {
+        "key": "pl_maiz",
+        "type": "atlas",
+        "url": "assets/atlases/pl_maiz.webp",
+        "atlasJson": "assets/atlases/pl_maiz.json"
+      },
+      {
+        "key": "pl_proyectiles",
+        "type": "atlas",
+        "url": "assets/atlases/pl_proyectiles.webp",
+        "atlasJson": "assets/atlases/pl_proyectiles.json"
+      }
+    ]
+  }
+}

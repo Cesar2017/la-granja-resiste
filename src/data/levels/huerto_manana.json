@@ -1,0 +1,183 @@
+{
+  "id": "huerto_manana",
+  "scenario": "huerto_manana",
+  "grid": {
+    "rows": 5,
+    "cols": 9
+  },
+  "defenses": [
+    "molino_viento",
+    "fardo_paja",
+    "gallina",
+    "linea_tiza",
+    "planta_trigo",
+    "planta_cebada",
+    "planta_margarita",
+    "planta_maiz",
+    "planta_guisante",
+    "planta_bellota",
+    "planta_chile",
+    "planta_cereza",
+    "planta_flor_miel",
+    "planta_carnivora",
+    "planta_cactus",
+    "planta_tomate_bomba",
+    "planta_patata_mina",
+    "planta_diente_leon",
+    "muro_calabaza",
+    "muro_batata",
+    "muro_repollo",
+    "muro_yuca"
+  ],
+  "loadoutSize": 7,
+  "abilities": [
+    "lluvia"
+  ],
+  "script": {
+    "segments": [
+      {
+        "type": "calm",
+        "duration": 25
+      },
+      {
+        "type": "wave",
+        "budget": 3,
+        "pool": [
+          {
+            "antId": "obrera"
+          }
+        ],
+        "spacing": 4
+      },
+      {
+        "type": "calm",
+        "duration": 18
+      },
+      {
+        "type": "wave",
+        "budget": 5,
+        "pool": [
+          {
+            "antId": "obrera"
+          }
+        ],
+        "spacing": 3.5
+      },
+      {
+        "type": "calm",
+        "duration": 20
+      },
+      {
+        "type": "wave",
+        "budget": 7,
+        "pool": [
+          {
+            "antId": "obrera",
+            "weight": 3
+          },
+          {
+            "antId": "soldado",
+            "weight": 1
+          }
+        ],
+        "spacing": 3
+      },
+      {
+        "type": "calm",
+        "duration": 18
+      },
+      {
+        "type": "wave",
+        "budget": 9,
+        "pool": [
+          {
+            "antId": "obrera",
+            "weight": 3
+          },
+          {
+            "antId": "soldado",
+            "weight": 1
+          }
+        ],
+        "spacing": 2.5
+      },
+      {
+        "type": "calm",
+        "duration": 8
+      },
+      {
+        "type": "avalanche",
+        "kind": "mid",
+        "multiplier": [
+          3,
+          4
+        ],
+        "base": [
+          {
+            "antId": "obrera",
+            "count": 3
+          },
+          {
+            "antId": "soldado",
+            "count": 1
+          }
+        ],
+        "crossLanes": 0
+      },
+      {
+        "type": "wave",
+        "budget": 10,
+        "pool": [
+          {
+            "antId": "obrera",
+            "weight": 3
+          },
+          {
+            "antId": "soldado",
+            "weight": 2
+          }
+        ],
+        "spacing": 2.5
+      },
+      {
+        "type": "calm",
+        "duration": 15
+      },
+      {
+        "type": "wave",
+        "budget": 12,
+        "pool": [
+          {
+            "antId": "obrera",
+            "weight": 3
+          },
+          {
+            "antId": "soldado",
+            "weight": 2
+          }
+        ],
+        "spacing": 2
+      },
+      {
+        "type": "calm",
+        "duration": 10
+      },
+      {
+        "type": "avalanche",
+        "kind": "final",
+        "multiplier": [
+          3,
+          3
+        ],
+        "base": [
+          {
+            "antId": "obrera",
+            "count": 10
+          }
+        ],
+        "crossLanes": 0
+      }
+    ]
+  },
+  "provisional": true
+}

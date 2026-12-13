@@ -1,0 +1,188 @@
+[
+ {
+  "frame": "obj/molino_viento",
+  "pureBackgroundPixels": 0,
+  "antennaLoss": 0.019801980198019802,
+  "antennaEstimate": 606
+ },
+ {
+  "frame": "obj/fardo_paja",
+  "pureBackgroundPixels": 0,
+  "antennaLoss": 0.0072992700729927005,
+  "antennaEstimate": 1233
+ },
+ {
+  "frame": "obj/espantapajaros",
+  "pureBackgroundPixels": 0,
+  "antennaLoss": 0.014634146341463415,
+  "antennaEstimate": 820
+ },
+ {
+  "frame": "obj/gallina",
+  "pureBackgroundPixels": 0,
+  "antennaLoss": 0.014669926650366748,
+  "antennaEstimate": 818
+ },
+ {
+  "frame": "obj/panal_abejas",
+  "pureBackgroundPixels": 0,
+  "antennaLoss": 0.02953020134228188,
+  "antennaEstimate": 745
+ },
+ {
+  "frame": "obj/aspersor",
+  "pureBackgroundPixels": 0,
+  "antennaLoss": 0.010486891385767791,
+  "antennaEstimate": 1335
+ },
+ {
+  "frame": "obj/charco_barro",
+  "pureBackgroundPixels": 0,
+  "antennaLoss": 0.005361930294906166,
+  "antennaEstimate": 746
+ },
+ {
+  "frame": "obj/trampa_miel",
+  "pureBackgroundPixels": 0,
+  "antennaLoss": 0.04534883720930233,
+  "antennaEstimate": 860
+ },
+ {
+  "frame": "obj/catapulta_calabazas",
+  "pureBackgroundPixels": 0,
+  "antennaLoss": 0.008763388510223954,
+  "antennaEstimate": 1027
+ },
+ {
+  "frame": "obj/linea_tiza",
+  "pureBackgroundPixels": 0,
+  "antennaLoss": 0.1513157894736842,
+  "antennaEstimate": 456
+ },
+ {
+  "frame": "obj/gato_granero",
+  "pureBackgroundPixels": 0,
+  "antennaLoss": 0.017543859649122806,
+  "antennaEstimate": 627
+ },
+ {
+  "frame": "obj/ventilador_establo",
+  "pureBackgroundPixels": 0,
+  "antennaLoss": 0.007363770250368188,
+  "antennaEstimate": 679
+ },
+ {
+  "frame": "ant/obrera",
+  "pureBackgroundPixels": 0,
+  "antennaLoss": 0.02465331278890601,
+  "antennaEstimate": 649
+ },
+ {
+  "frame": "ant/soldado",
+  "pureBackgroundPixels": 0,
+  "antennaLoss": 0.002129925452609159,
+  "antennaEstimate": 939
+ },
+ {
+  "frame": "ant/cortadora",
+  "pureBackgroundPixels": 0,
+  "antennaLoss": 0.0026109660574412533,
+  "antennaEstimate": 383
+ },
+ {
+  "frame": "ant/alada",
+  "pureBackgroundPixels": 0,
+  "antennaLoss": 0.04245709123757904,
+  "antennaEstimate": 1107
+ },
+ {
+  "frame": "ant/excavadora",
+  "pureBackgroundPixels": 0,
+  "antennaLoss": 0.00676818950930626,
+  "antennaEstimate": 591
+ },
+ {
+  "frame": "ant/acida",
+  "pureBackgroundPixels": 0,
+  "antennaLoss": 0,
+  "antennaEstimate": 136
+ },
+ {
+  "frame": "ant/puente",
+  "pureBackgroundPixels": 0,
+  "antennaLoss": 0.01507537688442211,
+  "antennaEstimate": 199
+ },
+ {
+  "frame": "ant/ladrona",
+  "pureBackgroundPixels": 0,
+  "antennaLoss": 0,
+  "antennaEstimate": 150
+ },
+ {
+  "frame": "ant/reina",
+  "pureBackgroundPixels": 0,
+  "antennaLoss": 0.031746031746031744,
+  "antennaEstimate": 441
+ },
+ {
+  "frame": "ui/power/lluvia",
+  "pureBackgroundPixels": 0,
+  "antennaLoss": 0.08594030924128011,
+  "antennaEstimate": 2781
+ },
+ {
+  "frame": "ui/power/gallo_amanecer",
+  "pureBackgroundPixels": 0,
+  "antennaLoss": 0.015006252605252188,
+  "antennaEstimate": 2399
+ },
+ {
+  "frame": "ui/power/perro_pastor",
+  "pureBackgroundPixels": 0,
+  "antennaLoss": 0.018146718146718147,
+  "antennaEstimate": 2590
+ },
+ {
+  "frame": "ui/power/humo_fogon",
+  "pureBackgroundPixels": 0,
+  "antennaLoss": 0,
+  "antennaEstimate": 2599
+ },
+ {
+  "frame": "ui/power/cosecha",
+  "pureBackgroundPixels": 0,
+  "antennaLoss": 0.014504765851636967,
+  "antennaEstimate": 2413
+ },
+ {
+  "frame": "ui/power/mano_abuela",
+  "pureBackgroundPixels": 0,
+  "antennaLoss": 0,
+  "antennaEstimate": 2572
+ },
+ {
+  "frame": "scene/granero",
+  "pureBackgroundPixels": 0,
+  "antennaLoss": 0.003676470588235294,
+  "antennaEstimate": 1088
+ },
+ {
+  "frame": "scene/nido",
+  "pureBackgroundPixels": 0,
+  "antennaLoss": 0.001694915254237288,
+  "antennaEstimate": 590
+ },
+ {
+  "frame": "scene/grano",
+  "pureBackgroundPixels": 0,
+  "antennaLoss": 0.042279411764705885,
+  "antennaEstimate": 1088
+ },
+ {
+  "frame": "scene/familia",
+  "pureBackgroundPixels": 0,
+  "antennaLoss": 0.014285714285714285,
+  "antennaEstimate": 630
+ }
+]

@@ -1,0 +1,45 @@
+{
+ "id": "plantas_defensa",
+ "source": "assets-src/originals/base/semillas-defenza.png",
+ "sha256": "04d0f30e7075e96b9fa43b40e154bf0056a877d6e70e446c9fe991132c7e9d25",
+ "size": [
+  1344,
+  756
+ ],
+ "grid": {
+  "cols": 10,
+  "rows": 4
+ },
+ "background": {
+  "color": "#15181d",
+  "tolerance": 14,
+  "glowReach": 60,
+  "glowFull": 90,
+  "glowRows": [],
+  "glowCols": [],
+  "native": true
+ },
+ "fps": 6,
+ "rows": [
+  {
+   "name": "calabaza",
+   "prefix": "planta",
+   "pivot": "ground"
+  },
+  {
+   "name": "batata",
+   "prefix": "planta",
+   "pivot": "ground"
+  },
+  {
+   "name": "repollo",
+   "prefix": "planta",
+   "pivot": "ground"
+  },
+  {
+   "name": "yuca",
+   "prefix": "planta",
+   "pivot": "ground"
+  }
+ ]
+}

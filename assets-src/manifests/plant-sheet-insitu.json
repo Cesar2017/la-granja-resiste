@@ -1,0 +1,55 @@
+{
+ "id": "plantas_insitu",
+ "source": "assets-src/originals/base/semillas-ataque-insitu-.png",
+ "sha256": "450d0a6cbe626c88ecacde7bd94c3a9642f641a36fda151178a9dd5c7724139d",
+ "size": [
+  1344,
+  756
+ ],
+ "grid": {
+  "cols": 10,
+  "rows": 5
+ },
+ "background": {
+  "color": "#15181d",
+  "tolerance": 14,
+  "glowReach": 60,
+  "glowFull": 90,
+  "glowRows": [
+   2,
+   3,
+   4
+  ],
+  "glowCols": [],
+  "holeMin": 250,
+  "native": true
+ },
+ "fps": 6,
+ "rows": [
+  {
+   "name": "carnivora",
+   "prefix": "planta",
+   "pivot": "ground"
+  },
+  {
+   "name": "cactus",
+   "prefix": "planta",
+   "pivot": "ground"
+  },
+  {
+   "name": "tomate",
+   "prefix": "planta",
+   "pivot": "ground"
+  },
+  {
+   "name": "patata",
+   "prefix": "planta",
+   "pivot": "ground"
+  },
+  {
+   "name": "diente_leon",
+   "prefix": "planta",
+   "pivot": "ground"
+  }
+ ]
+}

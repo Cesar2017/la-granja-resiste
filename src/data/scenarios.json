@@ -1,0 +1,50 @@
+[
+  {
+    "id": "huerto_manana",
+    "timeOfDay": "manana",
+    "weather": "despejado",
+    "lighting": { "ambientTint": "#ffe9b0", "ambientAlpha": 0.07, "lights": [] },
+    "palette": { "grass": ["#7cc04a", "#72b542"], "backdrop": "#2f5a28", "granary": "#b5483a", "nest": "#4a3322" },
+    "provisional": true
+  },
+  {
+    "id": "maizal_mediodia",
+    "timeOfDay": "mediodia",
+    "weather": "despejado",
+    "lighting": { "ambientTint": "#fff6c8", "ambientAlpha": 0.05, "lights": [] },
+    "palette": { "grass": ["#a3c94c", "#98bf44"], "backdrop": "#5a6e2a", "granary": "#b5483a", "nest": "#4a3322" },
+    "provisional": true
+  },
+  {
+    "id": "tarde_lluvia",
+    "timeOfDay": "tarde",
+    "weather": "lluvia",
+    "lighting": { "ambientTint": "#5a6e96", "ambientAlpha": 0.24, "lights": [] },
+    "palette": { "grass": ["#5fa05a", "#579654"], "backdrop": "#243f3a", "granary": "#a2433a", "nest": "#3e2c20" },
+    "provisional": true
+  },
+  {
+    "id": "establo_noche",
+    "timeOfDay": "noche",
+    "weather": "despejado",
+    "lighting": {
+      "ambientTint": "#0a1236",
+      "ambientAlpha": 0.52,
+      "lights": [
+        { "row": 0.5, "col": 1.5, "radius": 2.6, "color": "#ffc866" },
+        { "row": 2.5, "col": 4.5, "radius": 2.8, "color": "#ffc866" },
+        { "row": 4.5, "col": 7.5, "radius": 2.6, "color": "#ffc866" }
+      ]
+    },
+    "palette": { "grass": ["#4f8a52", "#487f4c"], "backdrop": "#14231f", "granary": "#9a3e34", "nest": "#33261c" },
+    "provisional": true
+  },
+  {
+    "id": "frente_nido",
+    "timeOfDay": "tarde",
+    "weather": "despejado",
+    "lighting": { "ambientTint": "#8a3320", "ambientAlpha": 0.2, "lights": [] },
+    "palette": { "grass": ["#8aa04a", "#7f9644"], "backdrop": "#3a2a1c", "granary": "#a8473a", "nest": "#5a3a24" },
+    "provisional": true
+  }
+]

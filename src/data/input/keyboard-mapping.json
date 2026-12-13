@@ -1,0 +1,69 @@
+{
+  "SELECT": [
+    "Mouse:Left",
+    "Gesture:Tap"
+  ],
+  "PLACE_OBJECT_MULTI": [
+    "Shift+Mouse:Left"
+  ],
+  "CONFIRM": [
+    "Key:Enter",
+    "Key:NumpadEnter"
+  ],
+  "CANCEL": [
+    "Key:Escape",
+    "Mouse:Right"
+  ],
+  "PAUSE": [
+    "Key:KeyP"
+  ],
+  "DEBUG_TOGGLE": [
+    "Key:F1"
+  ],
+  "CAMERA_SWITCH": [
+    "Key:Tab"
+  ],
+  "SELECT_OBJECT": [
+    "Key:Digit1",
+    "Key:Digit2",
+    "Key:Digit3",
+    "Key:Digit4",
+    "Key:Digit5",
+    "Key:Digit6",
+    "Key:Digit7",
+    "Key:Digit8",
+    "Key:Digit9"
+  ],
+  "REMOVE_OBJECT": [
+    "Key:Delete",
+    "Key:Backspace"
+  ],
+  "GRID_UP": [
+    "Key:ArrowUp"
+  ],
+  "GRID_DOWN": [
+    "Key:ArrowDown"
+  ],
+  "GRID_LEFT": [
+    "Key:ArrowLeft"
+  ],
+  "GRID_RIGHT": [
+    "Key:ArrowRight"
+  ],
+  "SELECT_ABILITY": [
+    "Key:KeyQ",
+    "Key:KeyW",
+    "Key:KeyE",
+    "Key:KeyR",
+    "Key:KeyT",
+    "Key:KeyY"
+  ],
+  "CAMERA_ZOOM_IN": [
+    "Key:Equal",
+    "Key:NumpadAdd"
+  ],
+  "CAMERA_ZOOM_OUT": [
+    "Key:Minus",
+    "Key:NumpadSubtract"
+  ]
+}

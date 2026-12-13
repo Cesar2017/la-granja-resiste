@@ -1,0 +1,108 @@
+[
+  {
+    "id": "MainMenu",
+    "modal": true,
+    "accepts": [
+      "CONFIRM",
+      "CANCEL",
+      "GRID_UP",
+      "GRID_DOWN",
+      "GRID_LEFT",
+      "GRID_RIGHT"
+    ]
+  },
+  {
+    "id": "Gameplay",
+    "modal": false,
+    "accepts": [
+      "SELECT",
+      "CANCEL",
+      "PAUSE",
+      "DEBUG_TOGGLE",
+      "SELECT_OBJECT",
+      "CONFIRM",
+      "GRID_UP",
+      "GRID_DOWN",
+      "GRID_LEFT",
+      "GRID_RIGHT",
+      "PLACE_OBJECT_MULTI",
+      "SELECT_ABILITY",
+      "CAMERA_SWITCH",
+      "CAMERA_ZOOM_IN",
+      "CAMERA_ZOOM_OUT"
+    ],
+    "reinterpret": {
+      "PLACE_OBJECT_MULTI": "SELECT"
+    }
+  },
+  {
+    "id": "ObjectPlacement",
+    "modal": false,
+    "accepts": [
+      "SELECT",
+      "PLACE_OBJECT_MULTI",
+      "CONFIRM",
+      "CANCEL",
+      "SELECT_OBJECT",
+      "GRID_UP",
+      "GRID_DOWN",
+      "GRID_LEFT",
+      "GRID_RIGHT",
+      "SELECT_ABILITY",
+      "CAMERA_SWITCH",
+      "CAMERA_ZOOM_IN",
+      "CAMERA_ZOOM_OUT"
+    ],
+    "reinterpret": {
+      "SELECT": "PLACE_OBJECT",
+      "CONFIRM": "PLACE_OBJECT"
+    }
+  },
+  {
+    "id": "ObjectInspection",
+    "modal": false,
+    "accepts": [
+      "CANCEL",
+      "REMOVE_OBJECT",
+      "SELECT_ABILITY",
+      "CAMERA_SWITCH",
+      "CAMERA_ZOOM_IN",
+      "CAMERA_ZOOM_OUT"
+    ]
+  },
+  {
+    "id": "AbilitySelection",
+    "modal": false,
+    "accepts": [
+      "SELECT",
+      "CONFIRM",
+      "CANCEL",
+      "SELECT_ABILITY",
+      "SELECT_OBJECT",
+      "GRID_UP",
+      "GRID_DOWN",
+      "GRID_LEFT",
+      "GRID_RIGHT",
+      "CAMERA_SWITCH",
+      "CAMERA_ZOOM_IN",
+      "CAMERA_ZOOM_OUT"
+    ],
+    "reinterpret": {
+      "SELECT": "ABILITY_TARGET",
+      "CONFIRM": "ABILITY_TARGET"
+    }
+  },
+  {
+    "id": "Pause",
+    "modal": true,
+    "accepts": [
+      "CONFIRM",
+      "CANCEL",
+      "PAUSE",
+      "GRID_UP",
+      "GRID_DOWN",
+      "GRID_LEFT",
+      "GRID_RIGHT"
+    ]
+  }
+]

@@ -1,0 +1,51 @@
+{
+  "CONFIRM": [
+    "Pad:A"
+  ],
+  "CANCEL": [
+    "Pad:B"
+  ],
+  "PAUSE": [
+    "Pad:Start"
+  ],
+  "CAMERA_SWITCH": [
+    "Pad:Back"
+  ],
+  "GRID_UP": [
+    "Pad:DpadUp",
+    "Pad:LeftStickUp"
+  ],
+  "GRID_DOWN": [
+    "Pad:DpadDown",
+    "Pad:LeftStickDown"
+  ],
+  "GRID_LEFT": [
+    "Pad:DpadLeft",
+    "Pad:LeftStickLeft"
+  ],
+  "GRID_RIGHT": [
+    "Pad:DpadRight",
+    "Pad:LeftStickRight"
+  ],
+  "SELECT_OBJECT": [
+    "Pad:LB",
+    "Pad:RB"
+  ],
+  "SELECT_ABILITY": [
+    "Pad:X",
+    "Pad:Y",
+    "Pad:LT",
+    "Pad:RT",
+    "Pad:RightStickLeft",
+    "Pad:RightStickRight"
+  ],
+  "REMOVE_OBJECT": [
+    "Pad:R3"
+  ],
+  "CAMERA_ZOOM_IN": [
+    "Pad:RightStickUp"
+  ],
+  "CAMERA_ZOOM_OUT": [
+    "Pad:RightStickDown"
+  ]
+}
