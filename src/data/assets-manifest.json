@@ -1,28 +1,22 @@
 {
   "groups": {
-    "core": [
+    "game": [
       {
         "key": "granja_base",
         "type": "atlas",
-        "url": "assets/atlases/granja_base.png",
+        "url": "assets/atlases/granja_base.webp",
         "atlasJson": "assets/atlases/granja_base.json"
       },
       {
         "key": "ants_walk",
         "type": "atlas",
-        "url": "assets/atlases/ants_walk.png",
+        "url": "assets/atlases/ants_walk.webp",
         "atlasJson": "assets/atlases/ants_walk.json"
-      },
-      {
-        "key": "ants_walk_fiero",
-        "type": "atlas",
-        "url": "assets/atlases/ants_walk_fiero.png",
-        "atlasJson": "assets/atlases/ants_walk_fiero.json"
       },
       {
         "key": "plantas_distancia",
         "type": "atlas",
-        "url": "assets/atlases/plantas_distancia.png",
+        "url": "assets/atlases/plantas_distancia.webp",
         "atlasJson": "assets/atlases/plantas_distancia.json"
       },
       {
@@ -138,6 +132,14 @@
         "type": "atlas",
         "url": "assets/atlases/pl_proyectiles.webp",
         "atlasJson": "assets/atlases/pl_proyectiles.json"
+      }
+    ],
+    "fiero": [
+      {
+        "key": "ants_walk_fiero",
+        "type": "atlas",
+        "url": "assets/atlases/ants_walk_fiero.webp",
+        "atlasJson": "assets/atlases/ants_walk_fiero.json"
       }
     ]
   }

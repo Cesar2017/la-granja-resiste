@@ -1203,7 +1203,7 @@
  },
  "meta": {
   "app": "tools/sprites/extract-plant-sheet.ts",
-  "image": "plantas_distancia.png",
+  "image": "plantas_distancia.webp",
   "format": "RGBA8888",
   "size": {
    "w": 1344,

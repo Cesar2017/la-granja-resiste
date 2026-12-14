@@ -1,0 +1,70 @@
+# Comprobaciones en cada push y pull request: tipos, estilo, datos, pruebas, build y pruebas de humo en el navegador.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm run validate:data
+      - run: npm test
+      - run: npm run build
+      - run: npm run check:build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist
+          retention-days: 3
+
+  e2e:
+    needs: verify
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # Chromium es obligatorio. Firefox y WebKit (Safari) aún no se han ejecutado en local: sus fallos avisan pero no bloquean.
+        browser: [chromium, firefox, webkit]
+    continue-on-error: ${{ matrix.browser != 'chromium' }}
+    env:
+      PW_BROWSER: ${{ matrix.browser }}
+      PW_CHANNEL: ''
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
+      - run: npx playwright-core install --with-deps ${{ matrix.browser }}
+      - name: Servidor de desarrollo
+        run: |
+          npm run dev -- --port 5173 --strictPort &
+          for i in $(seq 1 60); do curl -sf http://localhost:5173/ >/dev/null && break; sleep 1; done
+      - name: Pruebas de humo
+        # La de carga usa dist/ (4G simulada) y solo se mide en Chromium; el resto necesita el servidor de desarrollo.
+        run: node tests/e2e/run-all.mjs
+        env:
+          SKIP_LOAD_SMOKE: ${{ matrix.browser != 'chromium' && '1' || '' }}

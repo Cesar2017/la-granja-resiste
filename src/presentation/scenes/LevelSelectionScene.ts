@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import { totalStars } from '../../engine/progression';
 import { CONTENT } from '../../game/content/loadContent';
 import { PROGRESS_SERVICE, getContent, getCore } from '../AppContext';
+import { gameGroups, startWithAssets } from '../assets/assetGroups';
 import { t, tx } from '../i18n';
 import { chooseLevel, currentLevel, needsLoadoutChoice } from '../loadoutSource';
 import { BASE_HEIGHT, BASE_WIDTH } from '../projection/boardLayout';
@@ -70,7 +71,7 @@ export class LevelSelectionScene extends Phaser.Scene {
 
   private play(levelId: string): void {
     chooseLevel(this, levelId);
-    this.scene.start(needsLoadoutChoice(currentLevel(this)) ? SCENES.loadout : SCENES.game);
+    startWithAssets(this, needsLoadoutChoice(currentLevel(this)) ? SCENES.loadout : SCENES.game, gameGroups());
   }
 
   private cycleDifficulty(): void {

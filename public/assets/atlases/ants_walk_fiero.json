@@ -1155,7 +1155,7 @@
  },
  "meta": {
   "app": "tools/sprites/extract-walk-sheet.ts",
-  "image": "ants_walk_fiero.png",
+  "image": "ants_walk_fiero.webp",
   "format": "RGBA8888",
   "size": {
    "w": 870,

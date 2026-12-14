@@ -1,7 +1,6 @@
-import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import sharp from 'sharp';
 import { beforeAll, describe, expect, it } from 'vitest';
+import { expectPublishedAtlas } from './publishedAtlas';
 import {
   extractAll,
   readManifest,
@@ -163,13 +162,8 @@ describe('atlas', () => {
   });
 
   it('los archivos publicados en public/assets/atlases están al día con el extractor', async () => {
-    const committed = readFileSync(join(ROOT, 'public', 'assets', 'atlases', 'granja_base.json'), 'utf8');
-    expect(committed).toBe(output.atlasJson);
-    const { data, info } = await sharp(join(ROOT, 'public', 'assets', 'atlases', 'granja_base.png'))
-      .raw()
-      .toBuffer({ resolveWithObject: true });
-    expect([info.width, info.height, info.channels]).toEqual([output.atlas.w, output.atlas.h, 4]);
-    expect(Buffer.from(data).equals(Buffer.from(output.atlas.data))).toBe(true);
+    const dir = join(ROOT, 'public', 'assets', 'atlases');
+    await expectPublishedAtlas(join(dir, 'granja_base.json'), join(dir, 'granja_base.webp'), output.atlasJson, output.atlas);
   });
 });
 

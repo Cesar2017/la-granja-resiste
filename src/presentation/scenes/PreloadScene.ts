@@ -2,9 +2,9 @@ import Phaser from 'phaser';
 import { ContentValidationError, formatIssue } from '../../engine/data';
 import { CONTENT, loadContent } from '../../game/content/loadContent';
 import { rawContent } from '../../game/content/rawContent';
-import { AssetsManifestSchema } from '../../game/content/schemas/assetsManifest';
+import { entriesOf } from '../assets/assetGroups';
 import { AnimationRegistry } from '../animation/AnimationRegistry';
-import { ANIMATION_SERVICE, CONTENT_SERVICE, PROGRESS_SERVICE, SETTINGS_SERVICE, getCore } from '../AppContext';
+import { ANIMATION_SERVICE, CONTENT_SERVICE, PROGRESS_SERVICE, SETTINGS_SERVICE, getCore, isTestMode } from '../AppContext';
 import { toRules } from '../../game/content/schemas/progression';
 import { ProgressService } from '../../game/progression/ProgressService';
 import { pickStorage } from '../storage';
@@ -24,10 +24,9 @@ export class PreloadScene extends Phaser.Scene {
 
   /** Carga el grupo `core` del manifiesto. Si el manifiesto es inválido, `create` mostrará el error. */
   preload(): void {
-    const manifest = AssetsManifestSchema.safeParse(rawContent.assetsManifest);
-    if (!manifest.success) return;
+    // Las imágenes pesadas (grupos `game` y `fiero`) se cargan al entrar en una partida (`startWithAssets`), no al arrancar.
     this.load.setBaseURL(import.meta.env.BASE_URL);
-    for (const e of manifest.data.groups['core'] ?? []) {
+    for (const e of entriesOf(['core'])) {
       if (e.type === 'atlas' && e.atlasJson) this.load.atlas(e.key, e.url, e.atlasJson);
       else if (e.type === 'image') this.load.image(e.key, e.url);
     }
@@ -47,6 +46,8 @@ export class PreloadScene extends Phaser.Scene {
       // Carga el avance (nunca lanza: sin guardado o con uno corrupto empieza de cero) y entra al menú.
       void progress.load().then(() => {
         announceLoad('progress', progress.loadStatus);
+        // Pruebas de carga: marca el momento en que el juego ya puede mostrar el menú.
+        if (isTestMode()) (window as unknown as { __LGR_LOADED__?: number }).__LGR_LOADED__ = performance.now();
         this.scene.start(SCENES.mainMenu);
       });
     } catch (err) {

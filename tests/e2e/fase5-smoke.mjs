@@ -5,12 +5,13 @@
  *   npm run test:smoke5    (SHOTS=1 guarda capturas en reports/phase5)
  */
 import * as pw from 'playwright-core';
+import { launchBrowser } from './launch.mjs';
 import { mkdirSync } from 'node:fs';
 const BASE_URL = process.env.BASE_URL ?? 'http://localhost:5173';
 const results = [];
 const check = (name, ok, extra = '') => { results.push({ name, ok }); console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${extra ? '  ' + extra : ''}`); };
 
-const browser = await pw.chromium.launch({ channel: 'msedge', headless: true });
+const browser = await launchBrowser(pw);
 const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
 const errors = [];
 page.on('pageerror', (e) => errors.push(String(e)));

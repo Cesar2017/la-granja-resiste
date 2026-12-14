@@ -1,6 +1,7 @@
 export const SCENES = {
   boot: 'Boot',
   preload: 'Preload',
+  loading: 'Loading',
   mainMenu: 'MainMenu',
   settings: 'Settings',
   controls: 'Controls',

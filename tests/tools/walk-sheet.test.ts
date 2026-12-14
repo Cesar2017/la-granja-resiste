@@ -1,7 +1,6 @@
-import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import sharp from 'sharp';
 import { beforeAll, describe, expect, it } from 'vitest';
+import { expectPublishedAtlas } from './publishedAtlas';
 import { sha256Of } from '../../tools/sprites/sheetPipeline';
 import { alphaBounds } from '../../tools/sprites/spriteCore';
 import {
@@ -109,10 +108,8 @@ describe.each(WALK_MANIFEST_PATHS)('hoja de ciclos de caminata (%s)', (manifestP
   it('es determinista y los archivos publicados están al día', async () => {
     const again = await extractWalkSheet(await readRgba(join(ROOT, manifest.source)), manifest);
     expect(again.atlasJson).toBe(out.atlasJson);
-    expect(readFileSync(join(ROOT, 'public', 'assets', 'atlases', `${manifest.id}.json`), 'utf8')).toBe(out.atlasJson);
-    const { data, info } = await sharp(join(ROOT, 'public', 'assets', 'atlases', `${manifest.id}.png`)).raw().toBuffer({ resolveWithObject: true });
-    expect([info.width, info.height, info.channels]).toEqual([out.atlas.w, out.atlas.h, 4]);
-    expect(Buffer.from(data).equals(Buffer.from(out.atlas.data))).toBe(true);
+    const dir = join(ROOT, 'public', 'assets', 'atlases');
+    await expectPublishedAtlas(join(dir, `${manifest.id}.json`), join(dir, `${manifest.id}.webp`), out.atlasJson, out.atlas);
   });
 });
 

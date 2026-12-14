@@ -7,13 +7,14 @@
  */
 import { tmpdir } from 'node:os';
 import * as pw from 'playwright-core';
+import { launchBrowser } from './launch.mjs';
 const BASE_URL = process.env.BASE_URL ?? 'http://localhost:5173';
 const SHOTS = tmpdir();
 const BASE_W = 1280, BASE_H = 720;
 const results = [];
 const check = (name, ok, extra = '') => { results.push({ name, ok }); console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${extra ? '  ' + extra : ''}`); };
 
-const browser = await pw.chromium.launch({ channel: 'msedge', headless: true });
+const browser = await launchBrowser(pw);
 
 for (const [vw, vh] of [[1280, 720], [1920, 1080]]) {
   console.log(`\n=== viewport ${vw}x${vh} ===`);

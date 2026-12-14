@@ -5,6 +5,7 @@ import { toRules } from '../../game/content/schemas/progression';
 import type { WinResult } from '../../game/progression/ProgressService';
 import type { MatchResult } from '../../game/rules/GameRules';
 import { getContent, getUiBlocker } from '../AppContext';
+import { gameGroups, startWithAssets } from '../assets/assetGroups';
 import { t, tx } from '../i18n';
 import { chooseLevel, currentLevel, needsLoadoutChoice } from '../loadoutSource';
 import { BASE_HEIGHT, BASE_WIDTH } from '../projection/boardLayout';
@@ -79,6 +80,7 @@ export class ResultsScene extends Phaser.Scene {
     this.scene.stop(SCENES.game);
     this.scene.stop();
     if (where === 'next' && levelId) chooseLevel(this, levelId);
-    this.scene.start(where === 'menu' ? SCENES.mainMenu : needsLoadoutChoice(currentLevel(this)) ? SCENES.loadout : SCENES.game);
+    if (where === 'menu') this.scene.start(SCENES.mainMenu);
+    else startWithAssets(this, needsLoadoutChoice(currentLevel(this)) ? SCENES.loadout : SCENES.game, gameGroups());
   }
 }

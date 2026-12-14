@@ -1155,7 +1155,7 @@
  },
  "meta": {
   "app": "tools/sprites/extract-walk-sheet.ts",
-  "image": "ants_walk.png",
+  "image": "ants_walk.webp",
   "format": "RGBA8888",
   "size": {
    "w": 828,

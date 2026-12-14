@@ -5,10 +5,11 @@
  */
 /* eslint-disable no-undef */
 import * as pw from 'playwright-core';
+import { launchBrowser } from './launch.mjs';
 const BASE_URL = process.env.BASE_URL ?? 'http://localhost:5173';
 const results = [];
 const check = (name, ok, extra = '') => { results.push({ name, ok }); console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${extra ? '  ' + extra : ''}`); };
-const browser = await pw.chromium.launch({ channel: 'msedge', headless: true });
+const browser = await launchBrowser(pw);
 const errors = [];
 
 async function open(seed) {

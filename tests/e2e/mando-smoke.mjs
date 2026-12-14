@@ -4,10 +4,11 @@
  *   npm run test:smoke17
  */
 import * as pw from 'playwright-core';
+import { launchBrowser } from './launch.mjs';
 const BASE_URL = process.env.BASE_URL ?? 'http://localhost:5173';
 const results = [];
 const check = (name, ok, extra = '') => { results.push({ name, ok }); console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${extra ? '  ' + extra : ''}`); };
-const browser = await pw.chromium.launch({ channel: 'msedge', headless: true });
+const browser = await launchBrowser(pw);
 const errors = [];
 const BTN = { A: 0, B: 1, X: 2, Y: 3, LB: 4, RB: 5, LT: 6, RT: 7, Back: 8, Start: 9, L3: 10, R3: 11, DpadUp: 12, DpadDown: 13, DpadLeft: 14, DpadRight: 15 };
 

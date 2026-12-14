@@ -6,10 +6,11 @@
  * Ojo: el navegador sin cabeza dibuja por software (sin GPU), así que las cifras son más pesimistas que en un portátil.
  */
 import * as pw from 'playwright-core';
+import { launchBrowser } from './launch.mjs';
 const BASE_URL = process.env.BASE_URL ?? 'http://localhost:5173';
 const results = [];
 const check = (name, ok, extra = '') => { results.push({ name, ok }); console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${extra ? '  ' + extra : ''}`); };
-const browser = await pw.chromium.launch({ channel: 'msedge', headless: true });
+const browser = await launchBrowser(pw);
 const errors = [];
 const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
 page.on('pageerror', (e) => errors.push(String(e)));

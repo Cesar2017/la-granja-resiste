@@ -4,6 +4,7 @@ import { BootScene } from './scenes/BootScene';
 import { GalleryScene } from './scenes/GalleryScene';
 import { GameScene } from './scenes/GameScene';
 import { HudScene } from './scenes/HudScene';
+import { LoadingScene } from './scenes/LoadingScene';
 import { LevelSelectionScene } from './scenes/LevelSelectionScene';
 import { ControlsScene } from './scenes/ControlsScene';
 import { SettingsScene } from './scenes/SettingsScene';
@@ -23,6 +24,6 @@ export function createGame(parent: string): Phaser.Game {
     backgroundColor: '#1d2b1a',
     scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
     disableContextMenu: true,
-    scene: [BootScene, PreloadScene, MainMenuScene, LevelSelectionScene, SettingsScene, ControlsScene, LoadoutScene, GameScene, HudScene, PauseScene, ResultsScene, GalleryScene],
+    scene: [BootScene, PreloadScene, LoadingScene, MainMenuScene, LevelSelectionScene, SettingsScene, ControlsScene, LoadoutScene, GameScene, HudScene, PauseScene, ResultsScene, GalleryScene],
   });
 }

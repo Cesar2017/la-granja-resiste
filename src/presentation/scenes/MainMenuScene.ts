@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 import { CONTEXTS } from '../../game/input/farm-actions';
 import { getInput, isDebugAvailable, isTestMode } from '../AppContext';
+import { gameGroups, startWithAssets } from '../assets/assetGroups';
 import { t } from '../i18n';
 import { currentLevel, needsLoadoutChoice } from '../loadoutSource';
 import { BASE_HEIGHT, BASE_WIDTH } from '../projection/boardLayout';
@@ -22,7 +23,7 @@ export class MainMenuScene extends Phaser.Scene {
     items.push(createButton(this, BASE_WIDTH / 2, 400, t('menu.play'), () => this.start(), { width: 280, height: 70, fontSize: 34 }));
     items.push(createButton(this, BASE_WIDTH / 2, 490, t('menu.settings'), () => this.scene.start(SCENES.settings), { width: 280, height: 56, fontSize: 26 }));
     if (isDebugAvailable()) {
-      items.push(createButton(this, BASE_WIDTH / 2, 570, t('menu.gallery'), () => this.scene.start(SCENES.gallery), { width: 420, height: 50, fontSize: 22 }));
+      items.push(createButton(this, BASE_WIDTH / 2, 570, t('menu.gallery'), () => startWithAssets(this, SCENES.gallery, ['game', 'fiero']), { width: 420, height: 50, fontSize: 22 }));
     }
     const hint = this.add.text(BASE_WIDTH / 2, BASE_HEIGHT - 40, t('menu.hint'), { fontFamily: font, fontSize: '18px', color: '#c5e1a5' }).setOrigin(0.5);
 
@@ -44,6 +45,6 @@ export class MainMenuScene extends Phaser.Scene {
       this.scene.start(SCENES.levelSelection);
       return;
     }
-    this.scene.start(needsLoadoutChoice(currentLevel(this)) ? SCENES.loadout : SCENES.game);
+    startWithAssets(this, needsLoadoutChoice(currentLevel(this)) ? SCENES.loadout : SCENES.game, gameGroups());
   }
 }

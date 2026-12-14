@@ -32,6 +32,7 @@ jobs:
       - run: npm run validate:data
       - run: npm test
       - run: npm run build
+      - run: npm run check:build
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

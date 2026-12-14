@@ -140,7 +140,7 @@ describe('animations.json y assets-manifest.json', () => {
     m.groups['scenario:x'] = [{ key: 'granja_base', type: 'image', url: 'x.png' }];
     expect(codes({ ...rawContent, assetsManifest: m })).toContain('assets-manifest.json:duplicate');
     const n = clone(rawContent.assetsManifest) as Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
-    delete n.groups.core[0].atlasJson;
+    delete n.groups.game[0].atlasJson;
     expect(codes({ ...rawContent, assetsManifest: n })).toContain('assets-manifest.json:missing_required');
   });
 });

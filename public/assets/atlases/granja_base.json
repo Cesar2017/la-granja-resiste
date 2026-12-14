@@ -935,7 +935,7 @@
  },
  "meta": {
   "app": "tools/sprites/extract-sheet.ts",
-  "image": "granja_base.png",
+  "image": "granja_base.webp",
   "format": "RGBA8888",
   "size": {
    "w": 864,
