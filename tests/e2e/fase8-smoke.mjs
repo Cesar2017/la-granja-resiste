@@ -5,7 +5,7 @@
  *   npm run test:smoke8    (SHOTS=1 guarda capturas en reports/phase8)
  */
 import * as pw from 'playwright-core';
-import { launchBrowser } from './launch.mjs';
+import { launchBrowser, SLOW } from './launch.mjs';
 import { mkdirSync } from 'node:fs';
 const BASE_URL = process.env.BASE_URL ?? 'http://localhost:5173';
 const results = [];
@@ -59,7 +59,7 @@ if ((await T('placement.placing')) !== null) await page.keyboard.press('Escape')
 await page.waitForFunction(() => window.__LGR_TEST__.seeds.flying() > 0, null, { timeout: 9000 }).catch((e) => { console.log('errores de página:', errors.slice(0, 5)); throw e; });
 check('al producir sale una semilla dorada hacia el contador', true);
 await shot('semilla');
-await page.waitForFunction(() => window.__LGR_TEST__.seeds.flying() === 0, null, { timeout: 4000 });
+await page.waitForFunction(() => window.__LGR_TEST__.seeds.flying() === 0, null, { timeout: 4000 * SLOW });
 check('la semilla llega y desaparece', true);
 
 check('sin errores de consola ni respuestas 4xx', errors.length === 0, errors.slice(0, 3).join(' | '));

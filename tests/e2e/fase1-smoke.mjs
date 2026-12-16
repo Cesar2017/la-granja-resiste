@@ -7,7 +7,7 @@
  */
 import { tmpdir } from 'node:os';
 import * as pw from 'playwright-core';
-import { launchBrowser } from './launch.mjs';
+import { launchBrowser, touchSession } from './launch.mjs';
 const BASE_URL = process.env.BASE_URL ?? 'http://localhost:5173';
 const SHOTS = tmpdir();
 const BASE_W = 1280, BASE_H = 720;
@@ -129,7 +129,7 @@ for (const [vw, vh] of [[1280, 720], [1920, 1080]]) {
 
   // Un arrastre (touchstart → touchmove > 8 px → touchend) no debe seleccionar la casilla donde termina.
   const d = await hooks('cellToScreen', 3, 5);
-  const cdp = await ctx.newCDPSession(page);
+  const cdp = await touchSession(ctx, page);
   const pt = (x, y) => [{ x, y, id: 1 }];
   await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: pt(d.x, d.y) });
   await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: pt(d.x + 40, d.y) });

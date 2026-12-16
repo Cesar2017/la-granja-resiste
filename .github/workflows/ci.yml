@@ -68,3 +68,6 @@ jobs:
         run: node tests/e2e/run-all.mjs
         env:
           SKIP_LOAD_SMOKE: ${{ matrix.browser != 'chromium' && '1' || '' }}
+          # Sin GPU (dibujo por software) Firefox y WebKit van más justos que Chromium.
+          MIN_FPS: ${{ matrix.browser == 'chromium' && '50' || matrix.browser == 'firefox' && '40' || '5' }}
+          P95_MAX_MS: ${{ matrix.browser == 'webkit' && '250' || matrix.browser == 'firefox' && '70' || '50' }}

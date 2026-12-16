@@ -5,7 +5,7 @@
  *   npm run test:smoke4    (SHOTS=1 guarda capturas en reports/phase4)
  */
 import * as pw from 'playwright-core';
-import { launchBrowser } from './launch.mjs';
+import { launchBrowser, touchSession } from './launch.mjs';
 import { mkdirSync } from 'node:fs';
 const BASE_URL = process.env.BASE_URL ?? 'http://localhost:5173';
 const results = [];
@@ -110,7 +110,7 @@ await wait();
 
 // 7. Arrastre táctil con desplazamiento del dedo
 {
-  const cdp = await ctx.newCDPSession(page);
+  const cdp = await touchSession(ctx, page);
   const off = await P('touchOffset');
   const s = await P('slotCenter', 2);
   const d = await cell(1, 6);
@@ -119,7 +119,9 @@ await wait();
   for (let i = 1; i <= 8; i++) await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: pt(s.x + ((d.x - s.x) * i) / 8, s.y + ((d.y + off - s.y) * i) / 8) });
   await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
   await wait(250);
-  check('arrastre táctil con desplazamiento coloca sobre el dedo', (await P('occupant', 1, 6)) === 'fardo_paja', `offset=${off}`);
+  // El arrastre de la carta lo gestiona Phaser con eventos `touch*` reales, que solo genera CDP (Chromium).
+  if ((process.env.PW_BROWSER || 'chromium') === 'chromium') check('arrastre táctil con desplazamiento coloca sobre el dedo', (await P('occupant', 1, 6)) === 'fardo_paja', `offset=${off}`);
+  else console.log('OMITIDA  arrastre táctil de una carta (necesita toques reales de CDP)');
 }
 
 // 8. Inspección y retirada

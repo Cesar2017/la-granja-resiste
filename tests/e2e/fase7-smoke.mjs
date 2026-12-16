@@ -5,7 +5,7 @@
  *   npm run test:smoke7    (SHOTS=1 guarda capturas en reports/phase7)
  */
 import * as pw from 'playwright-core';
-import { launchBrowser } from './launch.mjs';
+import { launchBrowser, SLOW } from './launch.mjs';
 import { mkdirSync } from 'node:fs';
 const BASE_URL = process.env.BASE_URL ?? 'http://localhost:5173';
 const results = [];
@@ -97,17 +97,17 @@ async function open(query) {
   await b.L('fastForward', 0.5);
   const r = await b.L('result');
   check('con el granero a 0 se pierde', r?.outcome === 'lost' && r.stars === 0);
-  await b.page.waitForFunction(() => window.__LGR_TEST__.level.resultsOpen(), null, { timeout: 4000 });
+  await b.page.waitForFunction(() => window.__LGR_TEST__.level.resultsOpen(), null, { timeout: 4000 * SLOW });
   check('aparece la pantalla de resultados', true);
   await b.wait(1500);
   await b.shot('derrota');
   await b.page.mouse.click(480, 580); // Jugar de nuevo
-  await b.page.waitForFunction(() => window.__LGR_TEST__?.level.active() && window.__LGR_TEST__.level.result() === null, null, { timeout: 4000 });
+  await b.page.waitForFunction(() => window.__LGR_TEST__?.level.active() && window.__LGR_TEST__.level.result() === null, null, { timeout: 4000 * SLOW });
   await b.wait(400);
   check('Jugar de nuevo reinicia la partida', (await b.L('granary')).hp === 100 && (await b.L('resultsOpen')) === false);
 
   await b.L('win');
-  await b.page.waitForFunction(() => window.__LGR_TEST__.level.resultsOpen(), null, { timeout: 4000 });
+  await b.page.waitForFunction(() => window.__LGR_TEST__.level.resultsOpen(), null, { timeout: 4000 * SLOW });
   await b.wait(1500);
   check('al ganar se muestra la victoria con 3 estrellas', (await b.L('result'))?.stars === 3);
   await b.shot('victoria');

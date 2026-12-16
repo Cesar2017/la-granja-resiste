@@ -6,7 +6,7 @@
  */
 /* eslint-disable no-undef */
 import * as pw from 'playwright-core';
-import { launchBrowser } from './launch.mjs';
+import { launchBrowser, touchSession } from './launch.mjs';
 const BASE_URL = process.env.BASE_URL ?? 'http://localhost:5173';
 const results = [];
 const check = (name, ok, extra = '') => { results.push({ name, ok }); console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${extra ? '  ' + extra : ''}`); };
@@ -29,7 +29,7 @@ async function open(query, settings, hasTouch = true) {
 }
 
 const touchSeq = async (page, steps) => {
-  const cdp = await page.context().newCDPSession(page);
+  const cdp = await touchSession(page.context(), page);
   for (const pts of steps) {
     await cdp.send('Input.dispatchTouchEvent', { type: pts.type, touchPoints: pts.points.map((p, id) => ({ x: p[0], y: p[1], id })) });
     await page.waitForTimeout(40);

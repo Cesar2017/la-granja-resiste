@@ -36,6 +36,7 @@
     "test:smoke19": "node tests/e2e/guardado-smoke.mjs",
     "test:smoke20": "node tests/e2e/rendimiento-smoke.mjs",
     "test:smoke21": "node tests/e2e/carga-smoke.mjs",
+    "test:smoke22": "node tests/e2e/movil-smoke.mjs",
     "test:smoke:all": "node tests/e2e/run-all.mjs",
     "check:build": "tsx tools/checks/check-build.ts"
   },

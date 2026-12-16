@@ -5,7 +5,7 @@
  *   npm run test:smoke6    (SHOTS=1 guarda capturas en reports/phase6)
  */
 import * as pw from 'playwright-core';
-import { launchBrowser } from './launch.mjs';
+import { launchBrowser, SLOW } from './launch.mjs';
 import { mkdirSync } from 'node:fs';
 const BASE_URL = process.env.BASE_URL ?? 'http://localhost:5173';
 const results = [];
@@ -107,7 +107,7 @@ async function open(query) {
   await b.shot('miga_en_el_suelo');
   await b.page.mouse.move(at.x - 60, at.y);
   await b.page.mouse.move(at.x, at.y, { steps: 6 });
-  await b.page.waitForFunction(() => window.__LGR_TEST__.economy.crumbs() === 0, null, { timeout: 4000 });
+  await b.page.waitForFunction(() => window.__LGR_TEST__.economy.crumbs() === 0, null, { timeout: 4000 * SLOW });
   check('pasar el puntero por la miga la recoge (+5 granos)', (await b.E('grains')) === grainsBefore + 5, `${grainsBefore} → ${await b.E('grains')}`);
   await b.shot('miga_recogida');
   await b.page.close();

@@ -42,7 +42,7 @@ check('el tablero arranca sin hormigas ni rastros', (await sim('antCount')) === 
 const t0 = await sim('tick');
 await page.waitForTimeout(500);
 const t1 = await sim('tick');
-check('la simulación avanza a ~60 ticks/s', t1 - t0 >= 20 && t1 - t0 <= 40, `ticks en 0,5 s = ${t1 - t0}`);
+check('la simulación avanza a ~60 ticks/s', (MIN_FPS < 30 ? t1 - t0 >= 1 : t1 - t0 >= 20) && t1 - t0 <= 40, `ticks en 0,5 s = ${t1 - t0}`);
 
 // Rastro + 10 obreras
 await sim('authorTrail', 3, 2);

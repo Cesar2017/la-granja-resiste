@@ -10,6 +10,8 @@ import type { GameScene } from './GameScene';
 import { SCENES } from './keys';
 
 const BAR_HEIGHT = 70;
+/** Lado mínimo de un botón táctil en píxeles reales de pantalla (CSS). */
+const MIN_TOUCH_CSS_PX = 48;
 
 /** UI de pantalla, en una escena paralela con su propia cámara (sin zoom). Registra sus zonas en UiBlocker. */
 export class HudScene extends Phaser.Scene {
@@ -65,6 +67,7 @@ export class HudScene extends Phaser.Scene {
     this.grains = this.add.text(960, BAR_HEIGHT / 2, '', { fontFamily: 'system-ui, sans-serif', fontSize: '28px', fontStyle: 'bold', color: '#ffe14d' }).setOrigin(1, 0.5);
 
     this.createTouchButtons();
+    this.scale.on(Phaser.Scale.Events.RESIZE, this.rebuildTouchButtons, this);
 
     this.events.on('update', () => {
       const game = this.scene.get(SCENES.game) as GameScene;
@@ -94,6 +97,7 @@ export class HudScene extends Phaser.Scene {
         b.button.destroy();
       }
       this.touchButtons = [];
+      this.scale.off(Phaser.Scale.Events.RESIZE, this.rebuildTouchButtons, this);
       this.tutorialSkip?.destroy();
       this.tutorialSkip = null;
       this.tutorialBox = null;
@@ -113,6 +117,23 @@ export class HudScene extends Phaser.Scene {
   }
 
   /** Botones grandes (≥ 48 px) para acercar, alejar y soltar el objeto; en el borde de la mano dominante. */
+  /** Lado de los botones táctiles en px del juego: 64, o más si la pantalla es pequeña para que midan ≥ 48 px reales (CSS). */
+  private touchSize(): number {
+    const scale = this.scale.displaySize.width / this.scale.gameSize.width;
+    return Math.min(120, Math.max(64, Math.ceil(MIN_TOUCH_CSS_PX / Math.max(0.1, scale))));
+  }
+
+  /** Al girar o redimensionar la pantalla cambia la escala: se vuelven a generar los botones. */
+  private rebuildTouchButtons(): void {
+    const blocker = getUiBlocker(this);
+    for (const b of this.touchButtons) {
+      blocker.remove(`hud/touch_${b.id}`);
+      b.button.destroy();
+    }
+    this.touchButtons = [];
+    this.createTouchButtons();
+  }
+
   private createTouchButtons(): void {
     const leftHanded = getCore(this).services.get(SETTINGS_SERVICE).current.accessibility.leftHanded;
     const spec = [
@@ -120,7 +141,7 @@ export class HudScene extends Phaser.Scene {
       { id: 'zoom_out', label: '−', run: (g: GameScene) => g.zoomStep(-1) },
       { id: 'cancel', label: '✕', run: (g: GameScene) => g.cancelPlacement() },
     ];
-    const layout = generateTouchLayout({ width: BASE_WIDTH, height: 720 }, spec.map((s) => s.id), { leftHanded, size: 64 });
+    const layout = generateTouchLayout({ width: BASE_WIDTH, height: 720 }, spec.map((s) => s.id), { leftHanded, size: this.touchSize() });
     this.touchButtons = layout.flatMap((rect) => {
       const s = spec.find((x) => x.id === rect.id);
       if (!s) return [];
